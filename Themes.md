@@ -19,3 +19,11 @@
 `dist/css/flat.css`
 
 ![Medium Editor Roman Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/flat.jpg)
+
+***
+
+## Bootstrap
+
+`dist/css/bootstrap.css`
+
+![Medium Editor Bootstrap Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/bootstrap.jpg)
