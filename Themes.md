@@ -26,4 +26,4 @@
 
 `dist/css/bootstrap.css`
 
-![Medium Editor Bootstrap Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/bootstrap.jpg)
+![Medium Editor Bootstrap Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/boostrap.jpg)
