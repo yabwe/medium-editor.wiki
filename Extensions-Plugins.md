@@ -13,6 +13,14 @@ A tables support extension is available at [https://github.com/daviferreira/medi
 ## Inserting custom HTML
 At [**@jillix**](https://github.com/jillix/), [Ionică Bizău](https://github.com/IonicaBizau) developed [a Medium Editor extension](https://github.com/jillix/medium-editor-custom-html) that allows inserting custom HTML into the editor. Check it out here: [https://github.com/jillix/medium-editor-custom-html](https://github.com/jillix/medium-editor-custom-html).
 
+## MediumButton
+
+Patrick Stillhart developed a new and improved way to add buttons to our toolbar.
+With it you can add HTML or javascript buttons.
+Check it out at:
+
+[https://github.com/arcs-/MediumButton](https://github.com/arcs-/MediumButton)
+
 ## Laravel
 
 [Zvonko Biškup](https://github.com/codeforest) has written an [awesome tutorial](http://www.codeforest.net/laravel-wysiwyg-editor) about how to integrate MediumEditor into your Laravel Project.
