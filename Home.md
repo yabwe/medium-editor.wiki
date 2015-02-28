@@ -1,5 +1,5 @@
-Welcome to the medium-editor wiki!
+Welcome to the MediumEditor wiki :scroll: 
 
-* [Creating extensions](https://github.com/daviferreira/medium-editor/wiki/Creating-Extensions)
 * [Themes](https://github.com/daviferreira/medium-editor/wiki/Themes)
+* [Creating extensions](https://github.com/daviferreira/medium-editor/wiki/Creating-Extensions)
 * [Extensions & Plugins](https://github.com/daviferreira/medium-editor/wiki/Extensions-Plugins)
