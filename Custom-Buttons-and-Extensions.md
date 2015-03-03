@@ -65,7 +65,7 @@ editor.getExtensionByName(`myextension`) === myEx //true
 ## Methods
 
 ### `.init(instance)`
-If defined, medium-editor will call this method while it initializes its list of buttons and extensions.  This will give the extension an opportunity to initialize itself before any other methods are called on the extension.
+If defined, `MediumEditor` will call this method while it initializes its list of buttons and extensions.  This will give the extension an opportunity to initialize itself before any other methods are called on the extension.
 
 **Arguments:**
 
@@ -73,27 +73,38 @@ If defined, medium-editor will call this method while it initializes its list of
 
 ***
 ### `.deactivate()`
+If defined, `MediumEditor` will call this method on each extension whenever its cleaning itself up (when the `.deactivate()` method is called on `MediumEditor`).  The purpose of this function should be to cleanup any DOM Elements, event handlers, etc. that shouldn't be left behind whenever `MediumEditor` is shut-down / removed. 
 
 ***
 ### `.getButton(instance)`
+If defined, `MediumEditor` will call this method when it's building the toolbar.  This method should return either a DOM `Node` or a string of HTML to be appended to the `<li>` element created for each toolbar button.
+
+`MediumEditor` will not setup any events for this button, so it's the job of the extension to ensure and events are setup before it returns the button (ie `click`).
 
 ***
 ### `.isActive()`
+This should return `true` or `false` reflecting whether the current extension is "active", and should reflect the state that the extension thinks it is in.  The extension should not try to look at the current selection to determine whether it's active or not, that's taken care of via the `.isAlreadyApplied()` or `checkState()` methods.
 
 ***
 ### `.setInactive()`
+This method will be called when `MediumEditor` needs to reset all of the extensions before it attempts to inspect the current selection and determine which extensions should be marked as "active".
+
+Implementations of this function should do whatever they need to update the state of the extension so it believes it is inactive (for buttons, this usually means remove any "active" classes from the button element).
+
+***
+### `.isAlreadyApplied(node)` vs `.checkState(node)`
 
 ***
 ### `.setActive()`
+This method corresponds to extension which use the `.isAlreadyApplied()` method.  For extension which are implementing the `checkState()` method, this will never be called.
 
-***
-### `.isAlreadyApplied(node)` vs `.checkState()`
+If `MediumEditor` has determined that the current extension is "active" based on the current selection (generally when `isAlreadyApplied()` returns `true`) this method will be called so the extension can update itself as "active".
 
-***
-### `.queryCommandState()`
+For buttons, this generally means adding some css classes to the button element to make the button appear "active".
 
 ***
 ### `.onHide()`
+This method will be called on each extension whenever the toolbar is about to be hidden.
 
 # Buttons (DefaultButton object)
 
