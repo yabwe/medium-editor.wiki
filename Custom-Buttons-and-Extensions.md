@@ -49,9 +49,7 @@ The name of the extension.  If not set manually, this will automatically be set 
 This name an be used to retrieve the extension out of medium-editor via the `getExtensionByName()` method.
 
 ```javascript
-var MyExtension = function () {
-    this.parent = true;
-}
+var MyExtension = function () {}
 
 var myEx = new MyExtension();
 
