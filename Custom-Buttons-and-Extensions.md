@@ -23,9 +23,9 @@ var editor = new MediumEditor('.editor', {
 ```
 This passed an instance of `MyExtension` into medium-editor.  By putting `'myextension'` in the list of buttons, medium-editor will attempt to retrieve a button from the extension to place in the toolbar.
 
-## Properties
+## Extension Properties
 
-### `Extension.base` & `Extension.parent`
+### `.base` & `.parent`
 The `.base` property of an extension can automatically be set to a reference of the current instance of medium-editor.  This will happen when the medium-editor instance in instantiated, as long as the `.parent` property of the extension is set to `true`.
 
 ```javascript
@@ -43,14 +43,34 @@ var editor = new MediumEditor('.editor', {
 myEx.base === editor // true
 ```
 
-### Methods
+### `.name`
+The name of the extension.  If not set manually, this will automatically be set to the `key` passed into the `extensions` option object (in the previous example, the name would be `myextension`).
 
-### Examples
+This name an be used to retrieve the extension out of medium-editor via the `getExtensionByName()` method.
 
-## Buttons (DefaultButton object)
+```javascript
+var MyExtension = function () {
+    this.parent = true;
+}
 
-### Details
+var myEx = new MyExtension();
 
-### Overriding
+var editor = new MediumEditor('.editor', {
+    buttons: ['bold', 'italic', 'underline', 'myextension'],
+    extensions: { 'myextension': myEx }
+});
 
-### Examples
+editor.getExtensionByName(`myextension`) === myEx //true
+```
+
+## Methods
+
+## Examples
+
+# Buttons (DefaultButton object)
+
+## Details
+
+## Overriding
+
+## Examples
