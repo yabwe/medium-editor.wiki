@@ -63,12 +63,60 @@ editor.getExtensionByName(`myextension`) === myEx //true
 
 ## Methods
 
-## Examples
+### `.init(instance)`
+If defined, medium-editor will call this method while it initializes its list of buttons and extensions.  This will give the extension an opportunity to initialize itself before any other methods are called on the extension.
+
+**Arguments**
+__instance__: A reference to the current instance of `MediumEditor`.  If using the `.parent` property, `.base` will already be set to the `MediumEditor` instance, so this argument may not be needed.
+
+### `.deactivate()`
+
+### `.getButton(instance)`
+
+### `.isActive()`
+
+### `.setInactive()`
+
+### `.setActive()`
+
+### `.checkState()`
+
+### `.isAlreadyApplied(node)`
+
+### `.queryCommandState()`
+
+### `.onHide()`
 
 # Buttons (DefaultButton object)
 
 ## Details
 
-## Overriding
+`MediumEditor.statics.DefaultButton`
+
+## Options
+
+### `name`
+
+### `action`
+
+### `aria`
+
+### `tagNames`
+
+### `style`
+
+### `useQueryState`
+
+### `contentDefault`
+
+### `contentFA`
+
+## Custom Buttons
+
+### `.handleClick(event)`
+
+### `.createButton()`
+
+### `.isAlreadyApplied(node)`
 
 ## Examples
