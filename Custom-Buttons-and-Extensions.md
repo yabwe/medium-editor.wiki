@@ -87,10 +87,7 @@ If defined, medium-editor will call this method while it initializes its list of
 ### `.setActive()`
 
 ***
-### `.checkState()`
-
-***
-### `.isAlreadyApplied(node)`
+### `.isAlreadyApplied(node)` vs `.checkState()`
 
 ***
 ### `.queryCommandState()`
