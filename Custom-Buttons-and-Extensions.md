@@ -95,6 +95,10 @@ Implementations of this function should do whatever they need to update the stat
 ### `.isAlreadyApplied(node)` vs `.checkState(node)`
 Whenever `MediumEditor` attempts to update the toolbar to reflect the current state of the user's selection, there are two approaches used to allow the extensions to determine whether they are active or not, as well as update themselves to reflect it.
 
+**Arguments:**
+
+**_node_**: A DOM `Node` within the current selection, or an ancestor of the DOM `Node` within the current selection.
+
 #### `.isAlreadyApplied(node)`
 This is the current approach for checking whether the current extension applies to the specified `node` passed as an argument. `MediumEditor` will look at the deepest level DOM `Node` within the current selection, and then traverse up that node and its ancestors until it hits the `contenteditable` container element that `MediumEditor` is using.
 
