@@ -93,6 +93,23 @@ Implementations of this function should do whatever they need to update the stat
 
 ***
 ### `.isAlreadyApplied(node)` vs `.checkState(node)`
+Whenever `MediumEditor` attempts to update the toolbar to reflect the current state of the user's selection, there are two approaches used to allow the extensions to determine whether they are active or not, as well as update themselves to reflect it.
+
+#### `.isAlreadyApplied(node)`
+This is the current approach for checking whether the current extension applies to the specified `node` passed as an argument. `MediumEditor` will look at the deepest level DOM `Node` within the current selection, and then traverse up that node and its ancestors until it hits the `contenteditable` container element that `MediumEditor` is using.
+
+As it traverses up the DOM, `.isAlreadyApplied(node)` will be called each time with the current node being passed as the parameter.  This function should inspect the node and determine whether the extension has already been applied to this node.  
+
+If `.isAlreadyApplied()` returns `true` for any node, `MediumEditor` will immediately call `.setActive()` on the extension, and no longer call `.isAlreadyApplied()` on this extension for any other node as it traverses up the tree.
+
+If `.isAlreadyApplied()` returns a `falsey` value, `MediumEditor` will continue calling this method for each node as it traverses up the tree.
+
+#### `.checkState(node)`
+This is the older approach for checking whether the current extension applies to the specified `Node` and is being supported for backwards compatability.  `MediumEditor` will look at the deepest level DOM `Node` within the current selection, and then traverse up that node and its ancestors until it hits the `contenteditable` container element that `MediumEditor` is using.
+
+As it traverses up the DOM, `.checkState(node)` will be called for each node being touched.  It is the job of the button to take any action based on this method (ie activate/deactivate a button in the toolbar) as `MediumEditor` will simply call this method every time the user's selection changes.
+
+`MediumEditor` will not look at any return value for this function, and there is no way to prevent this method from being called on every node as `MediumEditor` traverses up the DOM tree.
 
 ***
 ### `.setActive()`
