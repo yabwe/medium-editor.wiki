@@ -25,7 +25,7 @@ This passed an instance of `MyExtension` into medium-editor.  By putting `'myext
 
 ## Extension Properties
 
-### `.base` & `.parent`
+### `.base` (`boolean`) & `.parent` (`MediumEditor`)
 The `.base` property of an extension can automatically be set to a reference of the current instance of medium-editor.  This will happen when the medium-editor instance in instantiated, as long as the `.parent` property of the extension is set to `true`.
 
 ```javascript
@@ -44,7 +44,7 @@ myEx.base === editor // true
 ```
 
 ***
-### `.name`
+### `.name` (`string`)
 The name of the extension.  If not set manually, this will automatically be set to the `key` passed into the `extensions` option object (in the previous example, the name would be `myextension`).
 
 This name an be used to retrieve the extension out of medium-editor via the `getExtensionByName()` method.
@@ -69,7 +69,7 @@ If defined, `MediumEditor` will call this method while it initializes its list o
 
 **Arguments:**
 
-**_instance_**: A reference to the current instance of `MediumEditor`.  If using the `.parent` property, `.base` will already be set to the `MediumEditor` instance, so this argument may not be needed.
+_**instance** (`MediumEditor`)_: A reference to the current instance of `MediumEditor`.  If using the `.parent` property, `.base` will already be set to the `MediumEditor` instance, so this argument may not be needed.
 
 ***
 ### `.deactivate()`
@@ -127,18 +127,50 @@ For buttons, this generally means adding some css classes to the button element 
 ### `.onHide()`
 This method will be called on each extension whenever the toolbar is about to be hidden.
 
-# Buttons (DefaultButton object)
+# Buttons (`DefaultButton` object)
+Since all the built-in buttons used in the `MediumEditor` toolbar share a lot of common functionality, there is a  `DefaultButton` object which is an extension with reusable core functionality.
+
+To help with making custom extensions, this object definition is exposed in a way that it can be extended upon for cases where you want to replace an existing button, or create a new button, but don't need to write a completely custom extension.
+
+The object definition can be accessed via `MediumEditor.statics.DefaultButton`
 
 ## Details
+Internally, all buttons used by `MediumEditor` are either instances of `DefaultButton` or derive from `DefaultButton`.  Each built-in button is data-driven using a set of options to define the appearance and behavior of each button. 
 
-`MediumEditor.statics.DefaultButton`
+### `DefaultButton(options, instance)`
+
+** Arguments: **
+
+_**options** (`object`)_: Object containing options for what this button will look like and what kind of action will take place when it's clicked.
+
+_**instance** (`MediumEditor`)_: A reference to the current instance of `MediumEditor`.
+
+This is the source code for the `DefaultButton` constructor;
+```javascript
+DefaultButton = function (options, instance) {
+    this.options = options;
+    this.name = options.name;
+    this.init(instance);
+};
+```
+
+Since it's an extension, `MediumEditor` will still call the `.init()` method when it's being initialized and pass it the `MediumEditor` instance via the `instance` param, so it's not necessary to call `this.init()` in the constructor.
+
+In the event that you don't have the instance of `MediumEditor`, or if you need to do some additional tasks when your custom button is created, this constructor is simple enough to override.  Just ensure `this.options` and `this.name` are set appropriately.
 
 ## Options
+These options are all that are needed to differentiate all of the built-in buttons for medium-editor.
 
-### `name`
+### `name` (`String`)
+Name of the button.  This corresponds to the array of strings passed into the medium-editor via the `buttons` option.  For each name passed via this option, `MediumEditor` will look first look for a custom extension, then look for a built-in button that has this name.
 
 ***
-### `action`
+### `action` (`String` or `Function`)
+This is the action that should take place when the button is clicked.  By default, this means the first argument passed to `MediumEditor.execAction()`.  Generally, this will directly result in a call to `document.execCommand()` with the `action` being passed as the first argument (ie `bold`, `italic`, `justifyLeft`)
+
+The `action` will also be set as the value of the `data-action` attribute set on the button element itself.
+
+When `useQueryState` is `true`, the `action` will be used when calling the browser's native `document.queryCommandState()` to determine whether the button should be displayed as "active" in the toolbar
 
 ***
 ### `aria`
