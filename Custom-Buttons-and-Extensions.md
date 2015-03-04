@@ -289,8 +289,46 @@ This method should create a new DOM element and return it.  If you do not want a
 ### `.isAlreadyApplied(node)`
 Override this method to control when your button will be marked as "active" in the toolbar.  See the description for the `isAlreadyApplied(node)` method for extensions defined earlier on in the documentation.
 
-## Examples
-See the implementation of [AnchorExtension](https://github.com/daviferreira/medium-editor/blob/master/src/js/extension-anchor.js) in the medium-editor repo for an example of a complex extension which extends `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
-
 ## Custom Extensions with Forms
 For implementing an extension which accepts user input via the toolbar (similar to how the anchor button works), see [[Custom Extensions with Forms|Custom-Extensions-with-Forms]]
+
+## Examples
+
+### Anchor Extension
+See the implementation of [AnchorExtension](https://github.com/daviferreira/medium-editor/blob/master/src/js/extension-anchor.js) in the medium-editor repo for an example of a complex extension which extends `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
+
+### Highligher Extension (using checkState)
+A simple example the uses [rangy](https://code.google.com/p/rangy/) and the [CSS Class Applier Module](https://code.google.com/p/rangy/wiki/CSSClassApplierModule) to support highlighting of text:
+
+```js
+rangy.init();
+
+function Highlighter() {
+    this.button = document.createElement('button');
+    this.button.className = 'medium-editor-action';
+    this.button.textContent = 'H';
+    this.button.onclick = this.onClick.bind(this);
+    this.classApplier = rangy.createCssClassApplier("highlight", {
+        elementTagName: 'mark',
+        normalize: true
+    });
+}
+Highlighter.prototype.onClick = function() {
+    this.classApplier.toggleSelection();
+};
+Highlighter.prototype.getButton = function() {
+    return this.button;
+};
+Highlighter.prototype.checkState = function (node) {
+    if(node.tagName == 'MARK') {
+        this.button.classList.add('medium-editor-button-active');
+    }
+};
+
+var e = new MediumEditor('.editor', {
+    buttons: ['highlight', 'bold', 'italic', 'underline'],
+    extensions: {
+        'highlight': new Highlighter()
+    }
+});
+```
