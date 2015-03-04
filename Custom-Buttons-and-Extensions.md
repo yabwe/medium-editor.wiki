@@ -290,7 +290,7 @@ This method should create a new DOM element and return it.  If you do not want a
 Override this method to control when your button will be marked as "active" in the toolbar.  See the description for the `isAlreadyApplied(node)` method for extensions defined earlier on in the documentation.
 
 ## Examples
-See the implementation of `AnchorExtension` in `src/extension-anchor.js` for a complex extension which extends  `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
+See the implementation of `[AnchorExtension](https://github.com/daviferreira/medium-editor/blob/master/src/js/extension-anchor.js)` in the medium-editor repo for an example of a complex extension which extends `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
 
 ## Custom Extensions with Forms
 For implementing an extension which accepts user input via the toolbar (similar to how the anchor button works), see [[Custom Extensions with Forms|Custom-Extensions-with-Forms]]
