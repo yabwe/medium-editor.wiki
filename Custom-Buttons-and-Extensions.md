@@ -172,23 +172,106 @@ The `action` will also be set as the value of the `data-action` attribute set on
 
 When `useQueryState` is `true`, the `action` will be used when calling the browser's native `document.queryCommandState()` to determine whether the button should be displayed as "active" in the toolbar
 
-***
-### `aria`
+Example: `unorderedlist`
+```javascript
+{
+    name: 'unorderedlist',
+    action: 'insertunorderedlist', // action used for document.execCommand() and document.queryCommandState()
+    aria: 'unordered list',
+    tagNames: ['ul'],
+    useQueryState: true,
+    contentDefault: '<b>&bull;</b>',
+    contentFA: '<i class="fa fa-list-ul"></i>'
+}
+```
 
 ***
-### `tagNames`
+### `aria` (`string`)
+The value to set as the `aria-label` attribute of the button element.
+
+Example: `orderedlist`
+```javascript
+{
+    name: 'orderedlist',
+    action: 'insertorderedlist',
+    aria: 'ordered list', // the orderedlist button with have an aria-label of 'ordered list'
+    tagNames: ['ol'],
+    useQueryState: true,
+    contentDefault: '<b>1.</b>',
+    contentFA: '<i class="fa fa-list-ol"></i>'
+}
+```
+***
+### `tagNames` (`array`)
+An array of element tag names (lowercase) which would indicate the button action is already applied to the element (ie `<b>` or `<strong>` tags would represent that an element is `bold`).
+
+Example: `subscript`
+```javascript
+{
+    name: 'subscript',
+    action: 'subscript',
+    aria: 'subscript',
+    tagNames: ['sub'],  // browser's will wrap an element in a <sub> tag for the 'subscript' command
+    contentDefault: '<b>x<sub>1</sub></b>',
+    contentFA: '<i class="fa fa-subscript"></i>'
+}
+```
 
 ***
-### `style`
+### `style` (`object`)
+A name-value pair to use to compare to a call to `window.getComputedStyle()` to determine whether a button should be "active" or not for the current selection.  The `value` of this object can be `|` (pipe) delimited list of valid values.
+
+**NOTE:** This can be problematic because of the various ways different browsers can compute the style value for an element.  This also will not work as expected if the CSS property is not inherited by default (ie `text-decoration` can't be used to determine whether something is underlined or strikethrough, since it's not inherited by default)
+
+Example: `bold`
+**NOTE:** Since `useQueryState` is true, the `style` will only be used as a fallback if `document.queryCommandState()` fails (which it often does in firefox)
+```javascript
+{
+    name: 'bold',
+    action: 'bold',
+    aria: 'bold',
+    tagNames: ['b', 'strong'],
+    style: {
+        prop: 'font-weight',
+        value: '700|bold' // If font-weight is 700 or bold, this button will be activated
+    },
+    useQueryState: true,
+    contentDefault: '<b>B</b>',
+    contentFA: '<i class="fa fa-bold"></i>',
+    key: 'b'
+}
+```
 
 ***
-### `useQueryState`
+### `useQueryState` (`boolean`)
+When set to `true`, `MediumEditor` will attempt to use `document.queryCommandState()` to determine whether this button should be "active" or not.  
 
-***
-### `contentDefault`
+**NOTE:** If this is set to `true`, only if `document.queryCommandState()` fails (throws) will it attempt to traverse up the DOM and use `style` or `tagNames` to determine whether this button is "active"
 
+Example: `italic`
+```javascript
+{
+    name: 'italic',
+    action: 'italic',
+    aria: 'italic',
+    tagNames: ['i', 'em'],
+    style: {
+        prop: 'font-style',
+        value: 'italic'
+    },
+    useQueryState: true, // use document.queryCommandState('italic') to determine whether this button is "active'
+    contentDefault: '<b><i>I</i></b>',
+    contentFA: '<i class="fa fa-italic"></i>',
+    key: 'i'
+}
+```
 ***
-### `contentFA`
+### `contentDefault` (`string`) and `contentFA` (`string`)
+These are used as the content of button itself when displayed in the toolbar.
+
+By default, the `contentDefault` value will be used as the `innerHTML` of the button.
+
+When the `buttonLabels` option is set to `'fontawesome'` in `MediumEditor`, the `contentFA` value will be used as the `innerHTML` of the button (if defined). 
 
 ## Custom Buttons
 
