@@ -25,7 +25,7 @@ This passed an instance of `MyExtension` into medium-editor.  By putting `'myext
 
 ## Extension Properties
 
-### `.base` (`boolean`) & `.parent` (`MediumEditor`)
+### `.parent` (`boolean`) & `.base` (`MediumEditor`)
 The `.base` property of an extension can automatically be set to a reference of the current instance of medium-editor.  This will happen when the medium-editor instance in instantiated, as long as the `.parent` property of the extension is set to `true`.
 
 ```javascript
