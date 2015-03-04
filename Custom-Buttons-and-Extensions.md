@@ -274,13 +274,21 @@ By default, the `contentDefault` value will be used as the `innerHTML` of the bu
 When the `buttonLabels` option is set to `'fontawesome'` in `MediumEditor`, the `contentFA` value will be used as the `innerHTML` of the button (if defined). 
 
 ## Custom Buttons
+If implementing a custom button that needs more functionality that the `DefaultButton` provides as-is, these are the most helpful methods to override.
 
 ### `.handleClick(event)`
+By default, the `DefaultButton` will attach to the `click` event of the button via this method.  Overriding this will allow your button to execute its custom functionality.
 
 ***
 ### `.createButton()`
+Override this method to manually create your own custom button the way you would like it to appear.
+
+This method should create a new DOM element and return it.  If you do not want a click handler automatically attached to this button, you'll need to override the `.init()` method of `DefaultButton` as well.
 
 ***
 ### `.isAlreadyApplied(node)`
+Override this method to control when your button will be marked as "active" in the toolbar.  See the [[isAlreadyApplied|#### `.isAlreadyApplied(node)`]] method for extensions
 
 ## Examples
+
+See the implementation of `AnchorExtension` in `src/extension-anchor.js` for a complex extension which extends  `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
