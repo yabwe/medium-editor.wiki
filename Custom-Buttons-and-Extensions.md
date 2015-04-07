@@ -106,7 +106,7 @@ As it traverses up the DOM, `.isAlreadyApplied(node)` will be called each time w
 
 If `.isAlreadyApplied()` returns `true` for any node, `MediumEditor` will immediately call `.setActive()` on the extension, and no longer call `.isAlreadyApplied()` on this extension for any other node as it traverses up the tree.
 
-If `.isAlreadyApplied()` returns a `falsey` value, `MediumEditor` will continue calling this method for each node as it traverses up the tree.
+If `.isAlreadyApplied()` returns a `false` value, `MediumEditor` will continue calling this method for each node as it traverses up the tree.
 
 #### `.checkState(node)`
 This is the older approach for checking whether the current extension applies to the specified `Node` and is being supported for backwards compatability.  `MediumEditor` will look at the deepest level DOM `Node` within the current selection, and then traverse up that node and its ancestors until it hits the `contenteditable` container element that `MediumEditor` is using.
