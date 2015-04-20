@@ -139,7 +139,7 @@ Internally, all buttons used by `MediumEditor` are either instances of `DefaultB
 
 ### `DefaultButton(options, instance)`
 
-** Arguments: **
+**Arguments:**
 
 _**options** (`object`)_: Object containing options for what this button will look like and what kind of action will take place when it's clicked.
 
