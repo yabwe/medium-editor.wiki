@@ -47,7 +47,7 @@ myEx.base === editor // true
 ### `.name` (`string`)
 The name of the extension.  If not set manually, this will automatically be set to the `key` passed into the `extensions` option object (in the previous example, the name would be `myextension`).
 
-This name an be used to retrieve the extension out of medium-editor via the `getExtensionByName()` method.
+This name can be used to retrieve the extension out of medium-editor via the `getExtensionByName()` method.
 
 ```javascript
 var MyExtension = function () {}
