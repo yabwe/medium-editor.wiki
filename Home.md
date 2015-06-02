@@ -1,4 +1,4 @@
-Welcome to the MediumEditor wiki :scroll: 
+Welcome to the MediumEditor wiki
 
 * [[Themes|Themes]]
 * [[Creating custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
