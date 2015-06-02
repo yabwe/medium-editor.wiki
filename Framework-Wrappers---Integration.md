@@ -1,0 +1,40 @@
+# Wrappers
+
+There are some great wrappers out there to help integrate MediumEditor into existing frameworks and tech stacks.
+
+##### If you have created your own wrappers, or know of any that aren't listed, please add them to this document!
+
+## react-medium-editor
+A React wrapper for medium-editor by [@wangzuo](https://github.com/wangzuo)
+
+* **demo:** [https://wangzuo.github.io/react-medium-editor/](https://wangzuo.github.io/react-medium-editor/)
+* **npm:** [react-medium-editor](https://www.npmjs.com/package/react-medium-editor)
+* **github:** [wangzuo/react-medium-editor](https://github.com/wangzuo/react-medium-editor)
+
+## medium-editor-rails
+Medium Editor integrated in Rails Asset Pipeline by [@marjinal1st](https://github.com/marjinal1st)
+
+* **github:** [marjinal1st/medium-editor-rails](https://github.com/marjinal1st/medium-editor-rails)
+
+## angular-medium-editor
+AngularJS directive for Medium.com editor clone by [@thijsw](https://github.com/thijsw)
+
+* **github:** [thijsw/angular-medium-editor](https://github.com/thijsw/angular-medium-editor)
+
+## ember-cli-medium-editor
+This is an npm package that contains the Medium Editor library for use with Ember CLI by [@lukebrenton](https://github.com/lukebrenton)
+
+* **npm:** [ember-cli-medium-editor](https://www.npmjs.com/package/ember-cli-medium-editor)
+* **github:** [lukebrenton/ember-cli-medium-editor](https://github.com/lukebrenton/ember-cli-medium-editor)
+
+## plastiq-medium-editor
+medium-editor for plastiq by [@featurist](https://github.com/featurist)
+
+* **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
+* **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
+
+# Tutorials
+
+## Laravel
+
+[Zvonko Biškup](https://github.com/codeforest) has written an [awesome tutorial](http://www.codeforest.net/laravel-wysiwyg-editor) about how to integrate MediumEditor into your Laravel Project.
