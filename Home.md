@@ -1,7 +1,11 @@
-Welcome to the MediumEditor wiki
+# MediumEditor wiki
+Welcome to the MediumEditor wiki!
 
-* [[Framework Wrappers & Integration|Wrappers and Integration]]
+## Resources
+* [[Integrating with existing frameworks & tech-stacks|Wrappers and Integration]]
+* [[Existing extensions & plugins|Extensions-Plugins]]
 * [[Themes|Themes]]
-* [[Creating custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
-* [[Custom Extensions with toolbar forms|Custom-Extensions-with-Forms]]
-* [[Extensions & Plugins|Extensions-Plugins]]
+
+## Documentation
+* [[Creating custom extensions & buttons|Custom-Buttons-and-Extensions]]
+* [[Custom extensions with toolbar forms|Custom-Extensions-with-Forms]]
