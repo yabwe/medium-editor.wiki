@@ -20,17 +20,3 @@ With it you can add HTML or javascript buttons.
 Check it out at:
 
 [https://github.com/arcs-/MediumButton](https://github.com/arcs-/MediumButton)
-
-## Laravel
-
-[Zvonko Biškup](https://github.com/codeforest) has written an [awesome tutorial](http://www.codeforest.net/laravel-wysiwyg-editor) about how to integrate MediumEditor into your Laravel Project.
-
-## Rails Gem
-
-[Ahmet Sezgin Duran](https://github.com/marjinal1st/) gemified Medium Editor for Rails asset pipeline, check it out at [https://github.com/marjinal1st/medium-editor-rails](https://github.com/marjinal1st/medium-editor-rails).
-
-## Angular directive
-
-[Thijs Wijnmaalen](https://github.com/thijsw) hacked together an AngularJS
-directive. Check it out at
-[https://github.com/thijsw/angular-medium-editor](https://github.com/thijsw/angular-medium-editor)
