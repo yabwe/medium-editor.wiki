@@ -9,7 +9,7 @@ Welcome to the MediumEditor wiki!
 ## Documentation
 * [[MediumEditor Object|MediumEditor Object API]] _(In Progress)_
 * [[MediumEditor Options|Options]]
-* [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)
+* [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)_
 
 ## Documentation before v5.0.0
 * [[Custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
