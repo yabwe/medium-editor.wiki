@@ -1,6 +1,50 @@
 # Adding custom functionality into medium-editor
 At its core, medium-editor wraps the native [document.execCommand](https://developer.mozilla.org/en-US/docs/Web/API/document/execCommand) method to execute built-in browser rich text actions (ie bold, italic, underline, etc.)  Currently, each of these supported actions are represented by a button that can be displayed in the toolbar (via the `buttons` option passed as an array of strings)
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Adding custom functionality into medium-editor](#adding-custom-functionality-into-medium-editor)
+- [Overview](#overview)
+  - [What is an Extension?](#what-is-an-extension)
+  - [What is a Button?](#what-is-a-button)
+- [Extensions](#extensions)
+  - [Extension Properties](#extension-properties)
+    - [`.parent` (`boolean`) & `.base` (`MediumEditor`)](#parent-boolean-&-base-mediumeditor)
+    - [`.name` (`string`)](#name-string)
+  - [Methods](#methods)
+    - [`.init(instance)`](#initinstance)
+    - [`.deactivate()`](#deactivate)
+    - [`.getButton(instance)`](#getbuttoninstance)
+    - [`.isActive()`](#isactive)
+    - [`.setInactive()`](#setinactive)
+    - [`.isAlreadyApplied(node)` vs `.checkState(node)`](#isalreadyappliednode-vs-checkstatenode)
+      - [`.isAlreadyApplied(node)`](#isalreadyappliednode)
+      - [`.checkState(node)`](#checkstatenode)
+    - [`.setActive()`](#setactive)
+    - [`.onHide()`](#onhide)
+- [Buttons (`DefaultButton` object)](#buttons-defaultbutton-object)
+  - [Details](#details)
+    - [`DefaultButton(options, instance)`](#defaultbuttonoptions-instance)
+  - [Options](#options)
+    - [`name` (`String`)](#name-string)
+    - [`action` (`String` or `Function`)](#action-string-or-function)
+    - [`aria` (`string`)](#aria-string)
+    - [`tagNames` (`array`)](#tagnames-array)
+    - [`style` (`object`)](#style-object)
+    - [`useQueryState` (`boolean`)](#usequerystate-boolean)
+    - [`contentDefault` (`string`) and `contentFA` (`string`)](#contentdefault-string-and-contentfa-string)
+  - [Custom Buttons](#custom-buttons)
+    - [`.handleClick(event)`](#handleclickevent)
+    - [`.createButton()`](#createbutton)
+    - [`.isAlreadyApplied(node)`](#isalreadyappliednode-1)
+  - [Custom Extensions with Forms](#custom-extensions-with-forms)
+  - [Examples](#examples)
+    - [Anchor Extension](#anchor-extension)
+    - [Highligher Extension (using checkState)](#highligher-extension-using-checkstate)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 # Overview
 
 ## What is an Extension?
