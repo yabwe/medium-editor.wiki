@@ -10,7 +10,21 @@ var editor = new MediumEditor('.editor', {
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
 - [Core Options](#core-options)
+    - [`activeButtonClass`](#activebuttonclass)
+    - [`allowMultiParagraphSelection`](#allowmultiparagraphselection)
+    - [`buttonLabels`](#buttonlabels)
+    - [`contentWindow`](#contentwindow)
+    - [`delay`](#delay)
+    - [`disableReturn`](#disablereturn)
+    - [`disableDoubleReturn`](#disabledoublereturn)
+    - [`disableEditing`](#disableediting)
+    - [`elementsContainer`](#elementscontainer)
+    - [`extensions`](#extensions)
+    - [`ownerDocument`](#ownerdocument)
+    - [`spellcheck`](#spellcheck)
+    - [`targetBlank`](#targetblank)
 - [Toolbar options](#toolbar-options)
       - ['static' Toolbar Options](#static-toolbar-options)
 - [Anchor Preview options](#anchor-preview-options)
@@ -25,17 +39,118 @@ var editor = new MediumEditor('.editor', {
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## Core Options
-* __activeButtonClass__: CSS class added to active buttons in the toolbar. Default: `'medium-editor-button-active'`
-* __allowMultiParagraphSelection__: enables the toolbar when selecting multiple paragraphs/block elements. Default: `true`
-* __buttonLabels__: type of labels on the buttons. Values: 'fontawesome', `{'bold': '<b>b</b>', 'italic': '<i>i</i>'}`. Default: `false`
-* __delay__: time in milliseconds to show the toolbar or anchor tag preview. Default: `0`
-* __disableReturn__:  enables/disables the use of the return-key. You can also set specific element behavior by using setting a data-disable-return attribute. Default: `false`
-* __disableDoubleReturn__:  allows/disallows two (or more) empty new lines. You can also set specific element behavior by using setting a data-disable-double-return attribute. Default: `false`
-* __disableEditing__: enables/disables adding the contenteditable behavior. Useful for using the toolbar with customized buttons/actions. You can also set specific element behavior by using setting a data-disable-editing attribute. Default: `false`
-* __elementsContainer__: specifies a DOM node to contain MediumEditor's toolbar and anchor preview elements. Default: `document.body`
-* __extensions__: extension to use (see [Custom Buttons and Extensions](https://github.com/yabwe/medium-editor/wiki/Custom-Buttons-and-Extensions)) for more. Default: `{}`
-* __spellcheck__: Enable/disable native contentEditable automatic spellcheck. Default: `true`
-* __targetBlank__: enables/disables target="\_blank" for anchor tags. Default: `false`
+
+These are global options that apply to the entire editor. Example:
+
+```js
+var editor = new MediumEditor('.editable', {
+    /* These are the default options for the editor,
+        if nothing is passed this is what is used */
+    activeButtonClass: 'medium-editor-button-active',
+    allowMultiParagraphSelection: true,
+    buttonLabels: false,
+    contentWindow: window,
+    delay: 0,
+    disableReturn: false,
+    disableDoubleReturn: false,
+    disableEditing: false,
+    elementsContainer: false,
+    extensions: {},
+    ownerDocument: document,
+    spellcheck: true,
+    targetBlank: false
+});
+```
+
+#### `activeButtonClass`
+**Default:** `'medium-editor-button-active'`
+
+CSS class added to active buttons in the toolbar.
+
+***
+#### `allowMultiParagraphSelection`
+**Default:** `true`
+
+Enables the toolbar when selecting multiple paragraphs/block elements.
+
+***
+#### `buttonLabels`
+**Default:** `false`
+
+Custom content for the toolbar buttons. 
+
+**Valid Values:**
+* `'fontawesome'`
+  * Uses fontawesome icon set for all toolbar icons
+* `Object`
+  * Key value pairs for each button type and the custom content:
+  * Example:
+ ```js
+  {
+      'bold': '<b>b</b>', 
+      'italic': '<i>i</i>'
+  }
+ ```
+
+***
+#### `contentWindow`
+**Default:** `window`
+
+The contentWindow object that contains the contenteditable element. MediumEditor will use this for attaching events, getting selection, etc.
+
+***
+#### `delay`
+**Default:** `0`
+
+Time in milliseconds to show the toolbar or anchor tag preview.
+
+***
+#### `disableReturn`
+**Default:** `false`
+
+Enables/disables the use of the return-key. You can also set specific element behavior by using setting a data-disable-return attribute.
+
+***
+#### `disableDoubleReturn`
+**Default:** `false`
+
+Allows/disallows two (or more) empty new lines. You can also set specific element behavior by using setting a data-disable-double-return attribute.
+
+***
+#### `disableEditing`
+**Default:** `false`
+
+Enables/disables adding the contenteditable behavior. Useful for using the toolbar with customized buttons/actions. You can also set specific element behavior by using setting a data-disable-editing attribute.
+
+***
+#### `elementsContainer`
+**Default:** `ownerDocument.body`
+
+Specifies a DOM node to contain MediumEditor's toolbar and anchor preview elements.
+
+***
+#### `extensions`
+**Default:** `{}`
+
+Custom extensions to use. See [Custom Buttons and Extensions](https://github.com/yabwe/medium-editor/wiki/Custom-Buttons-and-Extensions) for more details on extensions.
+
+***
+#### `ownerDocument`
+**Default:** `window.document`
+
+The ownerDocument object for the contenteditable element.  MediumEditor will use this for creating elements, getting selection, attaching events, etc.
+
+***
+#### `spellcheck`
+**Default:** `true`
+
+Enable/disable native contentEditable automatic spellcheck.
+
+***
+#### `targetBlank`
+**Default:** `false`
+
+Enables/disables automatically adding the `target="\_blank"` attribute to anchor tags.
 
 ## Toolbar options
 
