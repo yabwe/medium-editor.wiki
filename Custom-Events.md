@@ -9,15 +9,19 @@ MediumEditor exposes a variety of custom events for convienience when using the 
   - [`MediumEditor.subscribe(name, listener)`](#mediumeditorsubscribename-listener)
     - [`name` _(string)_](#name-_string_)
     - [`listener(data, editable)` _(function)_](#listenerdata-editable-_function_)
-  - [`unsubscribe(event, listener)`](#unsubscribeevent-listener)
+  - [`MediumEditor.unsubscribe(event, listener)`](#mediumeditorunsubscribeevent-listener)
     - [`name` _(string)_](#name-_string_-1)
     - [`listener` _(function_)_](#listener-_function__)
-  - [`trigger()`](#trigger)
+  - [`MediumEditor.trigger(name, data, editable)`](#mediumeditortriggername-data-editable)
+    - [`name` _(string)_](#name-_string_-2)
+    - [`data` _(object)_](#data-_object_)
+    - [`editable` _(HTMLElement)_](#editable-_htmlelement_)
 - [Custom Events](#custom-events)
-  - [`externalInteraction`](#externalinteraction)
   - [`blur`](#blur)
-  - [`focus`](#focus)
   - [`editableInput`](#editableinput)
+  - [`externalInteraction`](#externalinteraction)
+  - [`focus`](#focus)
+- [Proxied Events](#proxied-events)
   - [`editableClick`](#editableclick)
   - [`editableBlur`](#editableblur)
   - [`editableKeypress`](#editablekeypress)
@@ -51,14 +55,14 @@ Listener method that will be called whenever the custom event is triggered.
 
 **Arguments to listener**
 
-* `data`
+* `data` _(Event | object)
   * For most custom events, this will be the browser's native `Event` object for the event that triggered the custom event to fire.
   * For some custom events, this will be an object containing information describing the event (depending on which custom event it is)
 * `editable`
   * A reference to the contenteditable container element that this custom event corresponds to.  This is especially useful for instances where one instance of MediumEditor contains multiple elements, or there are multiple instances of MediumEditor on the page.
   * For example, when `blur` fires, this argument will be the `<div contenteditable=true></div>` element that is about to receive focus.
 
-### `unsubscribe(event, listener)`
+### `MediumEditor.unsubscribe(event, listener)`
 
 Detaches a custom event listener for the specified custom event name.
 
@@ -74,17 +78,39 @@ A reference to the listener to detach.  This must be a match by-reference and no
 
 Calling [destroy()](#destroy) on the MediumEditor object will automatically remove all custom event listeners.
 
-### `trigger()`
+### `MediumEditor.trigger(name, data, editable)`
+
+Manually triggers a custom event.
+
+#### `name` _(string)_
+
+Name of the custom event to trigger.
+
+#### `data` _(object)_
+
+Native `Event` object or custom data object to pass to all the listeners to this custom event.
+
+#### `editable` _(HTMLElement)_
+
+The `<div contenteditable=true></div>` element to pass to all of the listeners to this custom event.
 
 ## Custom Events
 
-### `externalInteraction`
+These events are custom to MediumEditor so there may be one or more native events that can trigger them.
 
 ### `blur`
 
+### `editableInput`
+
+### `externalInteraction`
+
 ### `focus`
 
-### `editableInput`
+## Proxied Events
+
+These events are triggered whenever a native browser event is triggered for any of the `contenteditable` elements monitored by this instnace of MediumEditor.
+
+For example, the `editableClick` custom event will be triggered when a native `click` event is fired on any of the `contenteditable` elements. This provides a single event listener that can get fired for all elements, and also allows for the `contenteditable` element that triggered the event to be passed to the listener.
 
 ### `editableClick`
 
