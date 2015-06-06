@@ -11,7 +11,7 @@ MediumEditor exposes a variety of custom events for convienience when using the 
     - [`listener(data, editable)` _(function)_](#listenerdata-editable-_function_)
   - [`MediumEditor.unsubscribe(event, listener)`](#mediumeditorunsubscribeevent-listener)
     - [`name` _(string)_](#name-_string_-1)
-    - [`listener` _(function_)_](#listener-_function__)
+    - [`listener` _(function)_](#listener-_function_)
   - [`MediumEditor.trigger(name, data, editable)`](#mediumeditortriggername-data-editable)
     - [`name` _(string)_](#name-_string_-2)
     - [`data` _(object)_](#data-_object_)
@@ -70,7 +70,7 @@ Detaches a custom event listener for the specified custom event name.
 
 Name of the event to detach the listener for.
 
-#### `listener` _(function_)_
+#### `listener` _(function)_
 
 A reference to the listener to detach.  This must be a match by-reference and not a copy.
 
