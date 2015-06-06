@@ -26,14 +26,49 @@ var editor = new MediumEditor('.editor', {
     - [`spellcheck`](#spellcheck)
     - [`targetBlank`](#targetblank)
 - [Toolbar options](#toolbar-options)
-      - ['static' Toolbar Options](#static-toolbar-options)
+    - [`buttons`](#buttons)
+    - [`diffLeft`](#diffleft)
+    - [`diffTop`](#difftop)
+    - [`firstButtonClass`](#firstbuttonclass)
+    - [`headerTags`](#headertags)
+    - [`lastButtonClass`](#lastbuttonclass)
+    - [`standardizeSelectionStart`](#standardizeselectionstart)
+    - [`static`](#static)
+  - ['static' Toolbar Options](#static-toolbar-options)
+    - [`align`](#align)
+    - [`sticky`](#sticky)
+    - [`updateOnEmptySelection`](#updateonemptyselection)
+  - [Disabling Toolbar](#disabling-toolbar)
 - [Anchor Preview options](#anchor-preview-options)
+    - [`hideDelay`](#hidedelay)
+    - [`previewValueSelector`](#previewvalueselector)
+  - [Disabling Anchor Preview](#disabling-anchor-preview)
 - [Placeholder Options](#placeholder-options)
+    - [`text`](#text)
+  - [Disabling Placeholders](#disabling-placeholders)
 - [Anchor Form options](#anchor-form-options)
+    - [`customClassOption`](#customclassoption)
+    - [`customClassOptionText`](#customclassoptiontext)
+    - [`linkValidation`](#linkvalidation)
+    - [`placeholderText`](#placeholdertext)
+    - [`targetCheckbox`](#targetcheckbox)
+    - [`targetCheckboxText`](#targetcheckboxtext)
 - [Paste Options](#paste-options)
+    - [`forcePlainText`](#forceplaintext)
+    - [`cleanPastedHTML`](#cleanpastedhtml)
+    - [`cleanReplacements`](#cleanreplacements)
+    - [`cleanAttrs`](#cleanattrs)
+    - [`cleanTags`](#cleantags)
+  - [Disabling Paste Handling](#disabling-paste-handling)
 - [KeyboardCommands Options](#keyboardcommands-options)
+    - [`commands`](#commands)
+  - [Disabling Keyboard Commands](#disabling-keyboard-commands)
 - [Auto Link Options](#auto-link-options)
+    - [`autoLink`](#autolink)
+  - [Enabling Auto Link](#enabling-auto-link)
 - [Image Dragging Options](#image-dragging-options)
+    - [`imageDragging'](#imagedragging)
+  - [Disabling Image Dragging](#disabling-image-dragging)
 - [Options Example:](#options-example)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -179,22 +214,82 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __buttons__: the set of buttons to display on the toolbar. Default: `['bold', 'italic', 'underline', 'anchor', 'h1', 'h2', 'quote']`
-* __diffLeft__: value in pixels to be added to the X axis positioning of the toolbar. Default: `0`
-* __diffTop__: value in pixels to be added to the Y axis positioning of the toolbar. Default: `-10`
-* __firstButtonClass__: CSS class added to the first button in the toolbar. Default: `'medium-editor-button-first'`
-* __headerTags__: the types of html elements to create when the <kbd>H1</kbd>, <kbd>H2</kbd>, or <kbd>H3</kbd> toolbar buttons are clicked.  The first element in the array (index 0) indicates which tag name (ie `<h3></h3>`) will be used when the <kbd>H1</kbd> button is clicked.  The second element in the array (index 1) corresponds to the <kbd>H2</kbd> button and the last element (index 2) corresponds to the <kbd>H3</kbd> button. Default: `['h2', 'h3', 'h4']`
-* __lastButtonClass__: CSS class added to the last button in the toolbar. Default: `'medium-editor-button-last'`
-* __standardizeSelectionStart__: enables/disables standardizing how the beginning of a range is decided between browsers whenever the selected text is analyzed for updating toolbar buttons status. Default: `false`
-* __static__: enable/disable the toolbar always displaying in the same location relative to the medium-editor element. Default: `false`
+***
+#### `buttons`
+**Default:** `['bold', 'italic', 'underline', 'anchor', 'h1', 'h2', 'quote']`
 
-##### 'static' Toolbar Options
+The set of buttons to display on the toolbar.
 
-These options only apply when the `static` option is being used
+***
+#### `diffLeft`
+**Default:** `0`
 
-* __align__: `left`|`center`|`right` - When the __static__ option is `true`, this aligns the static toolbar relative to the medium-editor element. Default: `center`
-* __sticky__: When the __static__ option is `true`, this enables/disables the toolbar "sticking" to the viewport and staying visible on the screen while the page scrolls. Default: `false`
-* __updateOnEmptySelection__: When the __static__ option is `true`, this enables/disables updating the state of the toolbar buttons even when the selection is collapsed (there is no selection, just a cursor). Default: `false`
+Value in pixels to be added to the X axis positioning of the toolbar.
+
+***
+#### `diffTop`
+**Default:** `-10`
+
+Value in pixels to be added to the Y axis positioning of the toolbar.
+
+***
+#### `firstButtonClass`
+**Default:** `'medium-editor-button-first'`
+
+CSS class added to the first button in the toolbar.
+
+***
+#### `headerTags`
+**Default:** `['h2', 'h3', 'h4']`
+
+The types of html elements to create when the <kbd>H1</kbd>, <kbd>H2</kbd>, or <kbd>H3</kbd> toolbar buttons are clicked.  The first element in the array (index 0) indicates which tag name (ie `<h3></h3>`) will be used when the <kbd>H1</kbd> button is clicked.  The second element in the array (index 1) corresponds to the <kbd>H2</kbd> button and the last element (index 2) corresponds to the <kbd>H3</kbd> button.
+
+***
+#### `lastButtonClass`
+**Default:** `'medium-editor-button-last'`
+
+CSS class added to the last button in the toolbar.
+
+***
+#### `standardizeSelectionStart`
+**Default:** `false`
+
+Enables/disables standardizing how the beginning of a range is decided between browsers whenever the selected text is analyzed for updating toolbar buttons status.
+
+***
+#### `static`
+**Default:** `false`
+
+Enable/disable the toolbar always displaying in the same location relative to the medium-editor element.
+
+
+### 'static' Toolbar Options
+
+These options only apply when the `static` option is being used.
+
+***
+#### `align`
+**Default:** `center`
+
+When the __static__ option is `true`, this aligns the static toolbar relative to the medium-editor element.
+
+**Valid Values**
+
+`'left'` | `'center'` | `'right'`
+
+***
+#### `sticky`
+**Default:** `false`
+
+When the __static__ option is `true`, this enables/disables the toolbar "sticking" to the viewport and staying visible on the screen while the page scrolls.
+
+***
+#### `updateOnEmptySelection`
+**Default:** `false`
+
+When the __static__ option is `true`, this enables/disables updating the state of the toolbar buttons even when the selection is collapsed (there is no selection, just a cursor).
+
+### Disabling Toolbar
 
 To disable the toolbar (which also disables the anchor-preview extension), set the value of the `toolbar` option to `false`:
 ```javascript
@@ -221,8 +316,20 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __hideDelay__: time in milliseconds to show the anchor tag preview after the mouse has left the anchor tag. Default: `500`
-* __previewValueSelector__: the default selector to locate where to put the activeAnchor value in the preview. You should only need to override this if you've modified the way in which the anchor-preview extension renders. Default: `'a'`
+
+***
+#### `hideDelay`
+**Default:** `500`
+
+Time in milliseconds to show the anchor tag preview after the mouse has left the anchor tag.
+
+***
+#### `previewValueSelector`
+**Default:** `'a'`
+
+The default selector to locate where to put the activeAnchor value in the preview. You should only need to override this if you've modified the way in which the anchor-preview extension renders.
+
+### Disabling Anchor Preview
 
 To disable the anchor preview, set the value of the `anchorPreview` option to `false`:
 ```javascript
@@ -251,7 +358,14 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __text__: Defines the default placeholder for empty contenteditables when __placeholder__ is not set to false. You can overwrite it by setting a `data-placeholder` attribute on the editor elements. Default: `'Type your text'`
+
+***
+#### `text`
+**Default:** `'Type your text'`
+
+Defines the default placeholder for empty contenteditables when __placeholder__ is not set to false. You can overwrite it by setting a `data-placeholder` attribute on the editor elements.
+
+### Disabling Placeholders
 
 To disable the placeholder, set the value of the `placeholder` option to `false`:
 ```javascript
@@ -284,12 +398,41 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __customClassOption__: custom class name the user can optionally have added to their created links (ie 'button').  If passed as a non-empty string, a checkbox will be displayed allowing the user to choose whether to have the class added to the created link or not. Default: `null`
-* __customClassOptionText__: text to be shown in the checkbox when the __customClassOption__ is being used. Default: `'Button'`
-* __linkValidation__: enables/disables check for common URL protocols on anchor links. Default: `false`
-* __placeholderText__: text to be shown as placeholder of the anchor input. Default: `'Paste or type a link'`
-* __targetCheckbox__: enables/disables displaying a "Open in new window" checkbox, which when checked changes the `target` attribute of the created link. Default: `false`
-* __targetCheckboxText__: text to be shown in the checkbox enabled via the __targetCheckbox__ option. Default: `'Open in new window'`
+
+***
+#### `customClassOption`
+**Default:** `null`
+
+custom class name the user can optionally have added to their created links (ie 'button').  If passed as a non-empty string, a checkbox will be displayed allowing the user to choose whether to have the class added to the created link or not.
+
+***
+#### `customClassOptionText`
+**Default:** `'Button'`
+
+text to be shown in the checkbox when the __customClassOption__ is being used.
+
+***
+#### `linkValidation`
+**Default:** `false`
+
+enables/disables check for common URL protocols on anchor links.
+
+***
+#### `placeholderText`
+**Default:** `'Paste or type a link'`
+
+text to be shown as placeholder of the anchor input.
+
+***
+#### `targetCheckbox`
+**Default:** `false`
+
+enables/disables displaying a "Open in new window" checkbox, which when checked changes the `target` attribute of the created link.
+
+***
+#### `targetCheckboxText`
+**Default:** `'Open in new window'`
+text to be shown in the checkbox enabled via the __targetCheckbox__ option.
 
 ## Paste Options
 
@@ -310,11 +453,47 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __forcePlainText__: Forces pasting as plain text. Default: `true`
-* __cleanPastedHTML__: cleans pasted content from different sources, like google docs etc. Default: `false`
-* __cleanReplacements__: custom pairs (2 element arrays) of RegExp and replacement text to use during paste when __forcePlainText__ or __cleanPastedHTML__ are `true` OR when calling `cleanPaste(text)` helper method. Default: `[]`
-* __cleanAttrs__: list of element attributes to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods. Default: `['class', 'style', 'dir']`
-* __cleanTags__: list of element tag names to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods. Default: `['meta']`
+
+***
+#### `forcePlainText`
+**Default:** `true`
+
+Forces pasting as plain text.
+
+***
+#### `cleanPastedHTML`
+**Default:** `false`
+
+cleans pasted content from different sources, like google docs etc.
+
+***
+#### `cleanReplacements`
+**Default:** `[]`
+
+custom pairs (2 element arrays) of RegExp and replacement text to use during paste when __forcePlainText__ or __cleanPastedHTML__ are `true` OR when calling `cleanPaste(text)` helper method.
+
+***
+#### `cleanAttrs`
+**Default:** `['class', 'style', 'dir']`
+
+list of element attributes to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods.
+
+***
+#### `cleanTags`
+**Default:** 
+list of element tag names to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods. Default: `['meta']`
+
+### Disabling Paste Handling
+
+To disable MediumEditor manipulating pasted content, set the both the `forcePlainText` and `cleanPastedHTML` options to `false`:
+```javascript
+var editor = new MediumEditor('.editable', {
+    paste: {
+        forcePlainText: false,
+        cleanPastedHTML: false
+    }
+});
+```
 
 ## KeyboardCommands Options
 
@@ -350,11 +529,18 @@ var editor = new MediumEditor('.editable', {
 });
 ```
 
-* __commands__: Array of objects describing each command and the combination of keys that will trigger it.  Required for each object:
+
+***
+#### `commands`
+**Default:** shortcuts for `bold`, `italic`, and `underline` (See above example)
+
+Array of objects describing each command and the combination of keys that will trigger it.  Required for each object:
   * _command_: argument passed to `editor.execAction()` when key-combination is used
   * _key_: keyboard character that triggers this command
   * _meta_: whether the ctrl/meta key has to be active or inactive
   * _shift_: whether the shift key has to be active or inactive
+
+### Disabling Keyboard Commands
 
 To disable the keyboard commands, set the value of the `keyboardCommands` option to `false`:
 ```javascript
@@ -365,7 +551,12 @@ var editor = new MediumEditor('.editable', {
 
 ## Auto Link Options
 
+#### `autoLink`
+**Default:** `false`
+
 The auto-link handler is a built-in extension which automatically turns URLs entered into the text field into HTML anchor tags (similar to the functionality of Markdown).  This feature is OFF by default.
+
+### Enabling Auto Link
 
 To enable built-in auto-link support, set the value of the `autoLink` option to `true`:
 
@@ -377,7 +568,12 @@ var editor = new MediumEditor('.editable', {
 
 ## Image Dragging Options
 
+#### `imageDragging`
+**Default:** `true`
+
 The image dragging handler is a built-in extenson for handling dragging & dropping images into the contenteditable.  This feature is ON by default.
+
+### Disabling Image Dragging
 
 To disable built-in image dragging, set the value of the `imageDragging` option to `false`:
 ```javascript
