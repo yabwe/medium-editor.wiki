@@ -21,7 +21,7 @@ MediumEditor exposes a variety of custom events for convienience when using the 
   - [`editableInput`](#editableinput)
   - [`externalInteraction`](#externalinteraction)
   - [`focus`](#focus)
-- [Proxied Events](#proxied-events)
+- [Proxied Custom Events](#proxied-custom-events)
   - [`editableClick`](#editableclick)
   - [`editableBlur`](#editableblur)
   - [`editableKeypress`](#editablekeypress)
@@ -111,7 +111,7 @@ These events are custom to MediumEditor so there may be one or more native event
 ***
 ### `focus`
 
-## Proxied Events
+## Proxied Custom Events
 
 These events are triggered whenever a native browser event is triggered for any of the `contenteditable` elements monitored by this instnace of MediumEditor.
 
