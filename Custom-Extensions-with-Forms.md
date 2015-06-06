@@ -6,6 +6,20 @@ The `AnchorExtension` is implemented in a way that other extensions may also lev
 
 In addition to the other requirements for [[Custom Extensions|Custom-Buttons-and-Extensions]], the following are required for adding a extension which displays a form inside the toolbar:
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Extensions With Forms](#extensions-with-forms)
+  - [Required Properties](#required-properties)
+    - [`.hasForm` (`boolean`)](#hasform-boolean)
+  - [Required Methods](#required-methods)
+    - [`.getForm()`](#getform)
+    - [`.hideForm()`](#hideform)
+    - [`.isDisplayed()`](#isdisplayed)
+  - [Examples](#examples)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## Required Properties
 
 ### `.hasForm` (`boolean`)
