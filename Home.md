@@ -7,7 +7,10 @@ Welcome to the MediumEditor wiki!
 * [[Themes|Themes]]
 
 ## Documentation
-* [[MediumEditor Object|MediumEditor Object API]]
+* [[MediumEditor Object|MediumEditor Object API]] _(In Progress)_
 * [[MediumEditor Options|Options]]
+* [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)
+
+## Documentation before v5.0.0
 * [[Custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
 * [[Custom Extensions with Toolbar Forms|Custom-Extensions-with-Forms]]
