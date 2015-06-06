@@ -61,7 +61,7 @@ _**elements** (`String` | `HTMLElement` | `Array`)_:
 
 _**options** (`Object`)_: 
 
-Set of custom options used to initialize `MediumEditor`.
+Set of [custom options](https://github.com/yabwe/medium-editor/wiki/Options) used to initialize `MediumEditor`.
 
 ***
 ### `destroy()`
