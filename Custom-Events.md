@@ -3,6 +3,34 @@
 MediumEditor exposes a variety of custom events for convienience when using the editor with your web application.  You can attach and detach listeners to these custom events, as well as manually trigger any custom events including your own custom events.
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [API Methods](#api-methods)
+  - [`MediumEditor.subscribe(name, listener)`](#mediumeditorsubscribename-listener)
+    - [`name` _(string)_](#name-_string_)
+    - [`listener(data, editable)` _(function)_](#listenerdata-editable-_function_)
+  - [`unsubscribe(event, listener)`](#unsubscribeevent-listener)
+    - [`name` _(string)_](#name-_string_-1)
+    - [`listener` _(function_)_](#listener-_function__)
+  - [`trigger()`](#trigger)
+- [Custom Events](#custom-events)
+  - [`externalInteraction`](#externalinteraction)
+  - [`blur`](#blur)
+  - [`focus`](#focus)
+  - [`editableInput`](#editableinput)
+  - [`editableClick`](#editableclick)
+  - [`editableBlur`](#editableblur)
+  - [`editableKeypress`](#editablekeypress)
+  - [`editableKeyup`](#editablekeyup)
+  - [`editableKeydown`](#editablekeydown)
+  - [`editableKeydownEnter`](#editablekeydownenter)
+  - [`editableKeydownTab`](#editablekeydowntab)
+  - [`editableKeydownDelete`](#editablekeydowndelete)
+  - [`editableMouseover`](#editablemouseover)
+  - [`editableDrag`](#editabledrag)
+  - [`editableDrop`](#editabledrop)
+  - [`editablePaste`](#editablepaste)
+
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 ## API Methods
