@@ -102,6 +102,19 @@ These events are custom to MediumEditor so there may be one or more native event
 
 ### `blur`
 
+`blur` is triggered whenever a `contenteditable` element within an editor has lost focus to an element other than an editor maintained element (ie Toolbar, Anchor Preview, etc).
+
+Example:
+
+1. User selects text within an editor element, causing the toolbar to appear
+2. User clicks on a toolbar button
+  * Technically focus may have been lost on the editor element, but since the user is interacting with the toolbar, `blur` is NOT fired.
+3. User hovers over a link, anchor-preview is displayed
+4. User clicks link to edit it, and the toolbar now displays a textbox to edit the url
+  * Focus will have lost here since focus is now in the url editing textbox, but again since it's within the toolbar, `blur` is NOT fired.
+5. User clicks on another part of the page which hides the toolbar and focus is no longer in the `contenteditable`
+6. `blur` is triggered
+
 ***
 ### `editableInput`
 
