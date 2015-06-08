@@ -2,6 +2,12 @@
 
 MediumEditor exposes a variety of custom events for convienience when using the editor with your web application.  You can attach and detach listeners to these custom events, as well as manually trigger any custom events including your own custom events.
 
+**NOTE:**
+
+Custom event listeners are triggered in the order that they were 'subscribed' to.  Most functionality within medium-editor uses these custom events to trigger updates, so in general, it can be assumed that most of the built-in functionality has already been completed before any of your custom event listeners will be called.
+
+If you need to override the editor's bult-in behavior, try overriding the built-in extensions with your own [custom extension](https://github.com/yabwe/medium-editor/wiki/Custom-Buttons-and-Extensions).
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 
@@ -21,19 +27,23 @@ MediumEditor exposes a variety of custom events for convienience when using the 
   - [`editableInput`](#editableinput)
   - [`externalInteraction`](#externalinteraction)
   - [`focus`](#focus)
+- [Toolbar Custom Evenst](#toolbar-custom-evenst)
+  - [`hideToolbar`](#hidetoolbar)
+  - [`positionToolbar`](#positiontoolbar)
+  - [`showToolbar`](#showtoolbar)
 - [Proxied Custom Events](#proxied-custom-events)
-  - [`editableClick`](#editableclick)
-  - [`editableBlur`](#editableblur)
-  - [`editableKeypress`](#editablekeypress)
-  - [`editableKeyup`](#editablekeyup)
-  - [`editableKeydown`](#editablekeydown)
-  - [`editableKeydownEnter`](#editablekeydownenter)
-  - [`editableKeydownTab`](#editablekeydowntab)
-  - [`editableKeydownDelete`](#editablekeydowndelete)
-  - [`editableMouseover`](#editablemouseover)
-  - [`editableDrag`](#editabledrag)
-  - [`editableDrop`](#editabledrop)
-  - [`editablePaste`](#editablepaste)
+      - [`editableClick`](#editableclick)
+      - [`editableBlur`](#editableblur)
+      - [`editableKeypress`](#editablekeypress)
+      - [`editableKeyup`](#editablekeyup)
+      - [`editableKeydown`](#editablekeydown)
+      - [`editableKeydownEnter`](#editablekeydownenter)
+      - [`editableKeydownTab`](#editablekeydowntab)
+      - [`editableKeydownDelete`](#editablekeydowndelete)
+      - [`editableMouseover`](#editablemouseover)
+      - [`editableDrag`](#editabledrag)
+      - [`editableDrop`](#editabledrop)
+      - [`editablePaste`](#editablepaste)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -133,43 +143,47 @@ Example:
 
 `focus` is triggered whenver a `contentedtiable` element within an editor receives focus. If the user interacts with any editor maintained elements (ie toolbar), `blur` is NOT triggered because focus has not been lost.  Thus, `focus` will only be triggered when an `contenteditable` element (or the editor that contains it) is first interacted with.
 
+## Toolbar Custom Evenst
+
+These events are triggered by the toolbar when the toolbar extension has not been disabled.
+
+### `hideToolbar`
+
+`hideToolbar` is triggered whenever the toolbar was visible and has just been hidden.
+
+### `positionToolbar`
+`positionToolbar` is triggered each time the current selection is checked and the toolbar's position is about to be updated. This event is triggered after all of the buttons have had their state updated, but before the toolbar is moved to the correct location.  This event will be triggered even if nothing will be changed about the toolbar's appearance.
+
+### `showToolbar`
+`showToolbar` is triggered whenever the toolbar was hidden and has just been displayed.
+
 ## Proxied Custom Events
 
 These events are triggered whenever a native browser event is triggered for any of the `contenteditable` elements monitored by this instnace of MediumEditor.
 
 For example, the `editableClick` custom event will be triggered when a native `click` event is fired on any of the `contenteditable` elements. This provides a single event listener that can get fired for all elements, and also allows for the `contenteditable` element that triggered the event to be passed to the listener.
 
-### `editableClick`
-
-***
-### `editableBlur`
-
-***
-### `editableKeypress`
-
-***
-### `editableKeyup`
-
-***
-### `editableKeydown`
-
-***
-### `editableKeydownEnter`
-
-***
-### `editableKeydownTab`
-
-***
-### `editableKeydownDelete`
-
-***
-### `editableMouseover`
-
-***
-### `editableDrag`
-
-***
-### `editableDrop`
-
-***
-### `editablePaste`
+##### `editableClick`
+native `click` event for each element
+##### `editableBlur`
+native `blur` event for each element.
+##### `editableKeypress`
+native `keypress` event for each element.
+##### `editableKeyup`
+native `keyup` event for each element.
+##### `editableKeydown`
+native `keydown` event for each element.
+##### `editableKeydownEnter`
+native `keydown` event for each element, but only triggered if the key is `ENTER` (keycode 13).
+##### `editableKeydownTab`
+native `keydown` event for each element, but only triggered if the key is `TAB` (keycode 9).
+##### `editableKeydownDelete`
+native `keydown` event for each element, but only triggered if the key is `DELETE` (keycode 46).
+##### `editableMouseover`
+native `mouseover` event for each element.
+##### `editableDrag`
+native `drag` event for each element.
+##### `editableDrop`
+native `drop` event for each element.
+##### `editablePaste`
+native `paste` event for each element.
