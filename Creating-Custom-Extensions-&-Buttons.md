@@ -38,7 +38,7 @@ At its core, medium-editor wraps the native [document.execCommand](https://devel
 * subscript, superscript
 * image
 * quote, pre
-* insertorderedlist, insertunorderedlist
+* orderedlist, unorderedlist
 * indent, outdent
 * justifyLeft, justifyCenter, justifyRight, justifyFull
 * header1, header2
