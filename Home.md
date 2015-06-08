@@ -9,7 +9,7 @@ Welcome to the MediumEditor wiki!
 ## Documentation
 * [[MediumEditor Object|MediumEditor Object API]] _(In Progress)_
 * [[MediumEditor Options|Options]]
-* [[Custom Events|Custom-Events]] _(In Progress)_
+* [[Custom Events|Custom-Events]]
 * [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)_
 
 ## Documentation before v5.0.0
