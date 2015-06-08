@@ -139,12 +139,12 @@ _put the toolbar back into its normal updating state_
 
 ## Editor Action Functions
 
-### `createLink(opts)`
-_creates a link via the native `document.execCommand('createLink')` command_
-
-***
 ### `cleanPaste(text)`
 _convert text to plaintext and replace current selection with result_
+
+***
+### `createLink(opts)`
+_creates a link via the native `document.execCommand('createLink')` command_
 
 ***
 ### `execAction(action, opts)`
