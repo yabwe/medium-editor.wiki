@@ -185,7 +185,7 @@ Enable/disable native contentEditable automatic spellcheck.
 #### `targetBlank`
 **Default:** `false`
 
-Enables/disables automatically adding the `target="\_blank"` attribute to anchor tags.
+Enables/disables automatically adding the `target="_blank"` attribute to anchor tags.
 
 ## Toolbar options
 
@@ -403,36 +403,37 @@ var editor = new MediumEditor('.editable', {
 #### `customClassOption`
 **Default:** `null`
 
-custom class name the user can optionally have added to their created links (ie 'button').  If passed as a non-empty string, a checkbox will be displayed allowing the user to choose whether to have the class added to the created link or not.
+Custom class name the user can optionally have added to their created links (ie 'button').  If passed as a non-empty string, a checkbox will be displayed allowing the user to choose whether to have the class added to the created link or not.
 
 ***
 #### `customClassOptionText`
 **Default:** `'Button'`
 
-text to be shown in the checkbox when the __customClassOption__ is being used.
+Text to be shown in the checkbox when the __customClassOption__ is being used.
 
 ***
 #### `linkValidation`
 **Default:** `false`
 
-enables/disables check for common URL protocols on anchor links.
+Enables/disables check for common URL protocols on anchor links.
 
 ***
 #### `placeholderText`
 **Default:** `'Paste or type a link'`
 
-text to be shown as placeholder of the anchor input.
+Text to be shown as placeholder of the anchor input.
 
 ***
 #### `targetCheckbox`
 **Default:** `false`
 
-enables/disables displaying a "Open in new window" checkbox, which when checked changes the `target` attribute of the created link.
+Enables/disables displaying a "Open in new window" checkbox, which when checked changes the `target` attribute of the created link.
 
 ***
 #### `targetCheckboxText`
 **Default:** `'Open in new window'`
-text to be shown in the checkbox enabled via the __targetCheckbox__ option.
+
+Text to be shown in the checkbox enabled via the __targetCheckbox__ option.
 
 ## Paste Options
 
@@ -464,24 +465,25 @@ Forces pasting as plain text.
 #### `cleanPastedHTML`
 **Default:** `false`
 
-cleans pasted content from different sources, like google docs etc.
+Cleans pasted content from different sources, like google docs etc.
 
 ***
 #### `cleanReplacements`
 **Default:** `[]`
 
-custom pairs (2 element arrays) of RegExp and replacement text to use during paste when __forcePlainText__ or __cleanPastedHTML__ are `true` OR when calling `cleanPaste(text)` helper method.
+Custom pairs (2 element arrays) of RegExp and replacement text to use during paste when __forcePlainText__ or __cleanPastedHTML__ are `true` OR when calling `cleanPaste(text)` helper method.
 
 ***
 #### `cleanAttrs`
 **Default:** `['class', 'style', 'dir']`
 
-list of element attributes to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods.
+List of element attributes to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods.
 
 ***
 #### `cleanTags`
-**Default:** 
-list of element tag names to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods. Default: `['meta']`
+**Default:** `['meta']`
+
+List of element tag names to remove during paste when __cleanPastedHTML__ is `true` or when calling `cleanPaste(text)` or `pasteHTML(html,options)` helper methods.
 
 ### Disabling Paste Handling
 
