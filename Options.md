@@ -30,7 +30,6 @@ var editor = new MediumEditor('.editor', {
     - [`diffLeft`](#diffleft)
     - [`diffTop`](#difftop)
     - [`firstButtonClass`](#firstbuttonclass)
-    - [`headerTags`](#headertags)
     - [`lastButtonClass`](#lastbuttonclass)
     - [`standardizeSelectionStart`](#standardizeselectionstart)
     - [`static`](#static)
@@ -197,11 +196,10 @@ var editor = new MediumEditor('.editable', {
     toolbar: {
         /* These are the default options for the toolbar,
            if nothing is passed this is what is used */
-        buttons: ['bold', 'italic', 'underline', 'anchor', 'h1', 'h2', 'quote'],
+        buttons: ['bold', 'italic', 'underline', 'anchor', 'h2', 'h3', 'quote'],
         diffLeft: 0,
         diffTop: -10,
         firstButtonClass: 'medium-editor-button-first',
-        headerTags: ['h2', 'h3', 'h4'],
         lastButtonClass: 'medium-editor-button-last',
         standardizeSelectionStart: false,
         static: false,
@@ -216,7 +214,7 @@ var editor = new MediumEditor('.editable', {
 
 ***
 #### `buttons`
-**Default:** `['bold', 'italic', 'underline', 'anchor', 'h1', 'h2', 'quote']`
+**Default:** `['bold', 'italic', 'underline', 'anchor', 'h2', 'h3', 'quote']`
 
 The set of buttons to display on the toolbar.
 
@@ -237,12 +235,6 @@ Value in pixels to be added to the Y axis positioning of the toolbar.
 **Default:** `'medium-editor-button-first'`
 
 CSS class added to the first button in the toolbar.
-
-***
-#### `headerTags`
-**Default:** `['h2', 'h3', 'h4']`
-
-The types of html elements to create when the <kbd>H1</kbd>, <kbd>H2</kbd>, or <kbd>H3</kbd> toolbar buttons are clicked.  The first element in the array (index 0) indicates which tag name (ie `<h3></h3>`) will be used when the <kbd>H1</kbd> button is clicked.  The second element in the array (index 1) corresponds to the <kbd>H2</kbd> button and the last element (index 2) corresponds to the <kbd>H3</kbd> button.
 
 ***
 #### `lastButtonClass`
@@ -591,10 +583,9 @@ var editor = new MediumEditor('.editable', {
     delay: 1000,
     targetBlank: true,
     toolbar: {
-        buttons: ['bold', 'italic', 'quote', 'h1', 'h2', 'h3'],
+        buttons: ['bold', 'italic', 'quote'],
         diffLeft: 25,
         diffTop: 10,
-        headerTags: ['h1', 'h3', 'h5']
     },
     anchor: {
         placeholderText: 'Type a link',
