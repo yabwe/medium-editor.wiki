@@ -37,8 +37,8 @@ This method will be called by medium-editor when the form element should be hidd
 This method should return `true` or `false`, reflecting whether this form is currently displayed or not.
 
 ## Examples
-The [AnchorExtension](https://github.com/daviferreira/medium-editor/blob/master/src/js/extension-anchor.js) in the medium-editor repo is an example of an extension which has a form that accepts user input via the toolbar.
+The [AnchorExtension](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/anchor.js) in the medium-editor repo is an example of an extension which has a form that accepts user input via the toolbar.
 
-The [TableExtension](https://github.com/daviferreira/medium-editor/blob/master/demo/js/extension-table.js) in the demos directory is an example of an extension that reuses code from the `AnchorExtension` to build an extension that allows the user to insert a table with a custom number of columns and rows.
+The [TableExtension](https://github.com/yabwe/medium-editor-tables/blob/master/src/js/table.js) in the demos directory is an example of an extension that reuses code from the `AnchorExtension` to build an extension that allows the user to insert a table with a custom number of columns and rows.
 
 You can find a working demo of this `TableExtension` if you fork the repo and view the `/demo/table-extension.html` page.
