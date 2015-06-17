@@ -114,17 +114,14 @@ Enables the toolbar when selecting multiple paragraphs/block elements.
 Custom content for the toolbar buttons. 
 
 **Valid Values:**
+* `false`
+  * Use default button labels
 * `'fontawesome'`
   * Uses fontawesome icon set for all toolbar icons
-* `Object`
-  * Key value pairs for each button type and the custom content:
-  * Example:
- ```js
-  {
-      'bold': '<b>b</b>', 
-      'italic': '<i>i</i>'
-  }
- ```
+
+**NOTE**:
+
+Using `'fontawesome'` as the buttonLabels requires version 4.1.0 of the fontawesome css to be on the page to ensure all icons will be displayed correctly.
 
 ***
 #### `contentWindow`
