@@ -2,7 +2,7 @@
 
 `dist/css/roman.css`
 
-![Medium Editor Roman Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/roman.jpg)
+![Medium Editor Roman Theme](https://raw.github.com/yabwe/medium-editor/master/demo/img/roman.jpg)
 
 ***
 
@@ -10,7 +10,7 @@
 
 `dist/css/mani.css`
 
-![Medium Editor Mani Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/mani.jpg)
+![Medium Editor Mani Theme](https://raw.github.com/yabwe/medium-editor/master/demo/img/mani.jpg)
 
 ***
 
@@ -18,7 +18,7 @@
 
 `dist/css/flat.css`
 
-![Medium Editor Roman Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/flat.jpg)
+![Medium Editor Roman Theme](https://raw.github.com/yabwe/medium-editor/master/demo/img/flat.jpg)
 
 ***
 
@@ -26,4 +26,4 @@
 
 `dist/css/bootstrap.css`
 
-![Medium Editor Bootstrap Theme](https://raw.github.com/daviferreira/medium-editor/master/demo/img/boostrap.jpg)
+![Medium Editor Bootstrap Theme](https://raw.github.com/yabwe/medium-editor/master/demo/img/boostrap.jpg)
