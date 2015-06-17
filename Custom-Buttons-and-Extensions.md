@@ -339,7 +339,7 @@ For implementing an extension which accepts user input via the toolbar (similar 
 ## Examples
 
 ### Anchor Extension
-See the implementation of [AnchorExtension](https://github.com/daviferreira/medium-editor/blob/master/src/js/extension-anchor.js) in the medium-editor repo for an example of a complex extension which extends `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
+See the implementation of [AnchorExtension](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/anchor.js) in the medium-editor repo for an example of a complex extension which extends `DefaultButton`.  This is the source code for how the built-in `anchor` button works for medium-editor.
 
 ### Highligher Extension (using checkState)
 A simple example the uses [rangy](https://github.com/timdown/rangy) and the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) to support highlighting of text:
