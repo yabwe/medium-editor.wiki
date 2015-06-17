@@ -45,7 +45,7 @@ At its core, medium-editor wraps the native [document.execCommand](https://devel
 * removeFormat
 
 ##### Examples of custom built external buttons:
-* [MediumEditor tables](https://github.com/daviferreira/medium-editor-tables)
+* [MediumEditor tables](https://github.com/yabwe/medium-editor-tables)
   * Extension to add a table button/behavior to MediumEditor
 * [MediumEditor Custom HTML](https://github.com/jillix/medium-editor-custom-html)
   * An extension that inserts custom HTML using a new button in the Medium Editor toolbar
