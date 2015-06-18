@@ -15,9 +15,11 @@ At its core, medium-editor wraps the native [document.execCommand](https://devel
   * When a user hovers over a link a tooltip is displayed showing the href of the anchor tag
 * [Image Drag & Drop](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/image-dragging.js)
   * Allows users to drag and drop images into the editor
-* [Editor Placeholder Text](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/placeholder.js)
+* [Keyboard Commands](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/keyboard-commands.js)
+  * Mapping keyboard shortcuts to various commands
+* [Placeholder Text](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/placeholder.js)
   * Shows placeholder text when the editor is empty
-* [Handling Paste](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/paste.js)
+* [Paste Handling](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/paste.js)
   * Handles filtering and modifying text that is pasted into the editor
 
 ##### Examples of custom built external extensions:
