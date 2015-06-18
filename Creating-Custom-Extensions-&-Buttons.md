@@ -34,7 +34,6 @@
 
 ##### All of the built-in MediumEditor buttons are just Button Extensions with different [configuration](https://github.com/yabwe/medium-editor/blob/master/src/js/defaults/buttons.js):
 * bold, italic, underline, strikethrough
-* anchor (advanced button with url collection)
 * subscript, superscript
 * image
 * quote, pre
@@ -109,7 +108,7 @@ Here, we're leveraging some of the helpers that are available to all Extensions.
 
 * We're using `this.base`, which is a reference to the MediumEditor instance.
 * We're using `this.base.subscribe()`, which is a method of MediumEditor for subscribing to custom events.
-* We're using the custom `editableClick` event, which will automatically attach to the native `click` event, but for all of the **elements** within the editor (since MediumEditor supports passing multiple elements).
+* We're using the [`editableClick` custom event](https://github.com/yabwe/medium-editor/wiki/Custom-Events#editableclick), which will automatically attach to the native `click` event, but for all of the **elements** within the editor (since MediumEditor supports passing multiple elements).
 
 **NOTE**
 
@@ -136,7 +135,7 @@ var DisableContextMenuExtension = MediumEditor.Extension.extend({
 });
 ```
 
-### Leveraging the Custom Event Listener 
+### Leveraging [Custom Event](https://github.com/yabwe/medium-editor/wiki/Custom-Events) Listeners
 
 Let's say we wanted to allow users to be able to set an attribute on any of the **elements** which would disable our extension (thus allowing right-click).  Since this could happen at any point, we can't just not attach the event handler, we'll need to inspect the editor element on each click.  One way to accomplish this would be to leverage one of the features of custom events, where the 2nd argument is always the editable that triggered the event.  So, let's use the 2nd argument of the custom event listener to detect if a `data-allow-right-click` attribute exists on the element.
 
