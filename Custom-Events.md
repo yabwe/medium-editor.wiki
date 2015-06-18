@@ -68,7 +68,7 @@ Attaches a listener for the specified custom event name.
     * For example, when `blur` fires, this argument will be the `<div contenteditable=true></div>` element that is about to receive focus.
 
 ***
-### `MediumEditor.unsubscribe(event, listener)`
+### `MediumEditor.unsubscribe(name, listener)`
 
 Detaches a custom event listener for the specified custom event name.
 
