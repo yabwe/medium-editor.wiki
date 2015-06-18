@@ -1,4 +1,4 @@
-# Medium Editor Options
+# MediumEditor Options (v5.0.0)
 
 Options to customize medium-editor are passed as the second argument to the [MediumEditor constructor](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#mediumeditorelements-options).  Example:
 
