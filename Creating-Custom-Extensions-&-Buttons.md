@@ -35,13 +35,14 @@ At its core, medium-editor wraps the native [document.execCommand](https://devel
 
 ##### All of the built-in MediumEditor buttons are just Button Extensions with different [configuration](https://github.com/yabwe/medium-editor/blob/master/src/js/defaults/buttons.js):
 * bold, italic, underline, strikethrough
+* anchor (advanced button with url collection)
 * subscript, superscript
 * image
 * quote, pre
 * orderedlist, unorderedlist
 * indent, outdent
 * justifyLeft, justifyCenter, justifyRight, justifyFull
-* header1, header2
+* h1, h2, h3, h4, h5, h6
 * removeFormat
 
 ##### Examples of custom built external buttons:
