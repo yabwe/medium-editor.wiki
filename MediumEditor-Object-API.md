@@ -81,16 +81,64 @@ _attach a listener to a DOM event which will be detached when MediumEditor is de
 _detach a listener to a DOM event that was attached via on()_
 
 ***
-### `subscribe(event, listener)`
-_attaches a listener to a custom medium-editor event_
+### `MediumEditor.subscribe(name, listener)`
+
+Attaches a listener for the specified custom event name.
+
+**Arguments**
+
+1. _**name** (`String`)_:
+
+  * Name of the event to listen to.  See the list of built-in [Custom Events](#custom-events) below.
+
+2. _**listener(data, editable)** (`function`)_: 
+
+  * Listener method that will be called whenever the custom event is triggered.
+
+**Arguments to listener**
+
+  1. _**data** (`Event` | `object`)_
+    * For most custom events, this will be the browser's native `Event` object for the event that triggered the custom event to fire.
+    * For some custom events, this will be an object containing information describing the event (depending on which custom event it is)
+  2. _**editable** (`HTMLElement`)_
+    * A reference to the contenteditable container element that this custom event corresponds to.  This is especially useful for instances where one instance of MediumEditor contains multiple elements, or there are multiple instances of MediumEditor on the page.
+    * For example, when `blur` fires, this argument will be the `<div contenteditable=true></div>` element that is about to receive focus.
 
 ***
-### `unsubscribe(event, listener)`
-_detaches a listener from a custom medium-editor event_
+### `MediumEditor.unsubscribe(event, listener)`
+
+Detaches a custom event listener for the specified custom event name.
+
+**Arguments**
+
+1. _**name** (`String`)_:
+
+  * Name of the event to detach the listener for.
+
+2. _**listener** (`function`)_: 
+
+  * A reference to the listener to detach.  This must be a match by-reference and not a copy.
+
+**NOTE**
+
+  * Calling [destroy()](#destroy) on the MediumEditor object will automatically remove all custom event listeners.
 
 ***
-### `trigger(name, data, editable)`
-_manually triggers a custom medium-editor event_
+### `MediumEditor.trigger(name, data, editable)`
+
+Manually triggers a custom event.
+
+1. _**name** (`String`)_:
+
+  * Name of the custom event to trigger.
+
+2. _**data** (`Event` | `object`)_:
+
+  * Native `Event` object or custom data object to pass to all the listeners to this custom event.
+
+3. _**editable** (`HTMLElement`)_:
+
+  * The `<div contenteditable=true></div>` element to pass to all of the listeners to this custom event.
 
 ## Selection Functions
 
