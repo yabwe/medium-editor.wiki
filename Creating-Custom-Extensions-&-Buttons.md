@@ -1,6 +1,3 @@
-# Adding custom functionality into medium-editor
-At its core, medium-editor wraps the native [document.execCommand](https://developer.mozilla.org/en-US/docs/Web/API/document/execCommand) method to execute built-in browser rich text actions (ie bold, italic, underline, etc.)  Currently, each of these supported actions are represented by a button that can be displayed in the toolbar (via the `buttons` option passed as an array of strings)
-
 # Overview
 
 ## What is an Extension?
