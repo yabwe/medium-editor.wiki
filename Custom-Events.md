@@ -1,4 +1,4 @@
-# MediumEditor Custom Events Overview
+# MediumEditor Custom Events
 
 MediumEditor exposes a variety of custom events for convienience when using the editor with your web application.  You can attach and detach listeners to these custom events, as well as manually trigger any custom events including your own custom events.
 
