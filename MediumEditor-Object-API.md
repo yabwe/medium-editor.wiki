@@ -81,7 +81,7 @@ _attach a listener to a DOM event which will be detached when MediumEditor is de
 _detach a listener to a DOM event that was attached via on()_
 
 ***
-### `MediumEditor.subscribe(name, listener)`
+### `subscribe(name, listener)`
 
 Attaches a listener for the specified custom event name.
 
@@ -105,7 +105,7 @@ Attaches a listener for the specified custom event name.
     * For example, when `blur` fires, this argument will be the `<div contenteditable=true></div>` element that is about to receive focus.
 
 ***
-### `MediumEditor.unsubscribe(event, listener)`
+### `unsubscribe(event, listener)`
 
 Detaches a custom event listener for the specified custom event name.
 
@@ -124,7 +124,7 @@ Detaches a custom event listener for the specified custom event name.
   * Calling [destroy()](#destroy) on the MediumEditor object will automatically remove all custom event listeners.
 
 ***
-### `MediumEditor.trigger(name, data, editable)`
+### `trigger(name, data, editable)`
 
 Manually triggers a custom event.
 
