@@ -13,7 +13,7 @@ If you need to override the editor's bult-in behavior, try overriding the built-
 
 - [API Methods](#api-methods)
   - [`MediumEditor.subscribe(name, listener)`](#mediumeditorsubscribename-listener)
-  - [`MediumEditor.unsubscribe(event, listener)`](#mediumeditorunsubscribeevent-listener)
+  - [`MediumEditor.unsubscribe(name, listener)`](#mediumeditorunsubscribename-listener)
   - [`MediumEditor.trigger(name, data, editable)`](#mediumeditortriggername-data-editable)
 - [Custom Events](#custom-events)
   - [`blur`](#blur)
