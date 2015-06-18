@@ -10,8 +10,8 @@
 - [Event Functions](#event-functions)
   - [`on(target, event, listener, useCapture)`](#ontarget-event-listener-usecapture)
   - [`off(target, event, listener, useCapture)`](#offtarget-event-listener-usecapture)
-  - [`subscribe(event, listener)`](#subscribeevent-listener)
-  - [`unsubscribe(event, listener)`](#unsubscribeevent-listener)
+  - [`subscribe(name, listener)`](#subscribename-listener)
+  - [`unsubscribe(name, listener)`](#unsubscribename-listener)
   - [`trigger(name, data, editable)`](#triggername-data-editable)
 - [Selection Functions](#selection-functions)
   - [`checkSelection()`](#checkselection)
@@ -105,7 +105,7 @@ Attaches a listener for the specified custom event name.
     * For example, when `blur` fires, this argument will be the `<div contenteditable=true></div>` element that is about to receive focus.
 
 ***
-### `unsubscribe(event, listener)`
+### `unsubscribe(name, listener)`
 
 Detaches a custom event listener for the specified custom event name.
 
