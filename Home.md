@@ -6,12 +6,12 @@ Welcome to the MediumEditor wiki!
 * [[Existing extensions & plugins|Extensions-Plugins]]
 * [[Themes|Themes]]
 
-## Documentation
+## v5.0.0 Documentation
 * [[MediumEditor Object|MediumEditor Object API]]
 * [[MediumEditor Options|Options]]
 * [[Custom Events|Custom-Events]]
 * [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)_
 
-## Documentation before v5.0.0
-* [[Custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
-* [[Custom Extensions with Toolbar Forms|Custom-Extensions-with-Forms]]
+## v4.x.x Documentation
+* [[Custom Extensions & Buttons v4.x.x|Custom-Buttons-and-Extensions]]
+* [[Custom Extensions with Toolbar Forms v4.x.x|Custom-Extensions-with-Forms]]
