@@ -13,6 +13,6 @@ Welcome to the MediumEditor wiki!
 * [[Custom Extensions & Buttons|Creating-Custom-Extensions-&-Buttons]] _(In Progress)_
 
 ## v4.x.x Documentation
-* [[v4.x.x Custom Extensions & Buttons|Custom-Buttons-and-Extensions]]
-* [[v4.x.x Custom Extensions with Toolbar Forms|Custom-Extensions-with-Forms]]
-* [[v4.x.x README|https://github.com/yabwe/medium-editor/wiki/v4.x.x-README]]
+* [[v4.x.x Custom Extensions & Buttons|v4.x.x-Custom-Buttons-and-Extensions]]
+* [[v4.x.x Custom Extensions with Toolbar Forms|v4.x.x-Custom-Extensions-with-Forms]]
+* [[v4.x.x README|v4.x.x-README]]
