@@ -1,9 +1,61 @@
 # Extensions (v5.0.0)
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+
+  - [What is an Extension?](#what-is-an-extension)
+      - [Examples of functionality that are implemented via built-in extensions:](#examples-of-functionality-that-are-implemented-via-built-in-extensions)
+      - [Examples of custom built external extensions:](#examples-of-custom-built-external-extensions)
+  - [What is a Button?](#what-is-a-button)
+      - [All of the built-in MediumEditor buttons are just Button Extensions with different [configuration](https://github.com/yabwe/medium-editor/blob/master/src/js/defaults/buttons.js):](#all-of-the-built-in-mediumeditor-buttons-are-just-button-extensions-with-different-configurationhttpsgithubcomyabwemedium-editorblobmastersrcjsdefaultsbuttonsjs)
+      - [Examples of custom built external buttons:](#examples-of-custom-built-external-buttons)
+  - [What is a Form Extension?](#what-is-a-form-extension)
+      - [Built-in Form Extensions](#built-in-form-extensions)
+- [Extensions](#extensions)
+  - [Example: DisableContextMenuExtension](#example-disablecontextmenuextension)
+    - [Define the Extension](#define-the-extension)
+    - [Attaching To Click](#attaching-to-click)
+    - [Adding Functionality](#adding-functionality)
+    - [Leveraging [Custom Event](https://github.com/yabwe/medium-editor/wiki/Custom-Events) Listeners](#leveraging-custom-eventhttpsgithubcomyabwemedium-editorwikicustom-events-listeners)
+  - [Extension Interface](#extension-interface)
+    - [`name` _(string)_](#name-_string_)
+    - [`init()`](#init)
+    - [`checkState(node)`](#checkstatenode)
+    - [`destroy()`](#destroy)
+    - [`queryCommandState()`](#querycommandstate)
+    - [`isActive()`](#isactive)
+    - [`isAlreadyApplied(node)`](#isalreadyappliednode)
+    - [`setActive()`](#setactive)
+    - [`setInactive()`](#setinactive)
+  - [Extension Helpers](#extension-helpers)
+    - [`base` _(MediumEditor)_](#base-_mediumeditor_)
+    - [`window` _(Window)_](#window-_window_)
+    - [`document` _(Document)_](#document-_document_)
+    - [`getEditorElements()`](#geteditorelements)
+    - [`getEditorId()`](#geteditorid)
+    - [`getEditorOption(option)`](#geteditoroptionoption)
+  - [Extension Proxy Methods](#extension-proxy-methods)
+    - [`execAction(action, opts)`](#execactionaction-opts)
+    - [`on(target, event, listener, useCapture)`](#ontarget-event-listener-usecapture)
+    - [`off(target, event, listener, useCapture)`](#offtarget-event-listener-usecapture)
+    - [`subscribe(name, listener)`](#subscribename-listener)
+    - [`trigger(name, data, editable)`](#triggername-data-editable)
+- [Buttons](#buttons)
+  - [Example: Highlight Button](#example-highlight-button)
+  - [Button Extension API](#button-extension-api)
+- [Form ButtonsS](#form-buttonss)
+  - [Example: Anchor](#example-anchor)
+  - [From Extension API](#from-extension-api)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## What is an Extension?
+
 **Extensions** are custom actions or commands that can be passed in via the `extensions` option to medium-editor.  They can replace existing buttons if they share the same name, or can add additional custom functionality into the editor.  Extensions can be implemented in any way, and just provide a way to hook into medium-editor.  New extensions can be created by extending the exposed `MediumEditor.Extension` object via `MediumEditor.Extension.extend()`.
 
-##### Examples of functionality that are implemented via built-in extensions:
+
+#### Examples of functionality that are implemented via built-in extensions:
 * [The MediumEditor Toolbar](https://github.com/yabwe/medium-editor/blob/toolbar-extension/src/js/extensions/toolbar.js)
   * The entire toolbar which contains all of the MediumEditor buttons is implemented as an extension!
 * [Auto-Link Detection](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/auto-link.js)
@@ -19,7 +71,7 @@
 * [Paste Handling](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/paste.js)
   * Handles filtering and modifying text that is pasted into the editor
 
-##### Examples of custom built external extensions:
+#### Examples of custom built external extensions:
 * [MediumEditor markdown](https://github.com/IonicaBizau/medium-editor-markdown)
   * A Medium Editor extension to add markdown support.
 * [MediumEditor Insert Plugin](https://github.com/orthes/medium-editor-insert-plugin)
@@ -32,7 +84,7 @@
 * Execute an action on the editor text when clicked _(ie bold, underline, blockquote, etc.)_
 * Update the appearance of the element based on the user selection _(ie the bold button looks 'active' if the selected text is already bold, 'inactive' if the text is not bold)_
 
-##### All of the built-in MediumEditor buttons are just Button Extensions with different [configuration](https://github.com/yabwe/medium-editor/blob/master/src/js/defaults/buttons.js):
+#### All of the built-in MediumEditor buttons are just Button Extensions with different [configuration](https://github.com/yabwe/medium-editor/blob/master/src/js/defaults/buttons.js):
 * bold, italic, underline, strikethrough
 * subscript, superscript
 * image
@@ -43,7 +95,7 @@
 * h1, h2, h3, h4, h5, h6
 * removeFormat
 
-##### Examples of custom built external buttons:
+#### Examples of custom built external buttons:
 * [MediumEditor tables](https://github.com/yabwe/medium-editor-tables)
   * Extension to add a table button/behavior to MediumEditor
 * [MediumEditor Custom HTML](https://github.com/jillix/medium-editor-custom-html)
@@ -55,7 +107,7 @@
 ## What is a Form Extension?
 **Form Extensions** are a specific type of Button Extension which collect input from the user via the toolbar.  Form Extensions extend from Button, and thus inherit all of the lifecycle methods of a Button.  In addition, Form Extensions have some additional methods exposed to interact with MediumEditor and provide some common functionality.
 
-##### Built-in Form Extensions
+#### Built-in Form Extensions
 * [Anchor Button](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/anchor.js)
   * The `'anchor'` Button is actually a form extension, which when clicked, prompts the the user for a url (as well as some optional checkboxes) via a control in the toolbar and converts the selected text into a link.  If the selection is already a link, clicking the button unwraps text within the anchor tag.
 * [FontSize Button (beta)](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/fontsize.js)
@@ -164,8 +216,162 @@ var DisableContextMenuExtension = MediumEditor.Extension.extend({
 
 For events like `click`, we could always use `currentTarget` and not need to use the reference to the editable element.  However, there may be times when we want to trigger one of these events manually, and this allows us to specify exactly which editable element we want to trigger the event for.  It's also a handy standardization for events which are more complicated, like the custom `focus` and `blur` events.
 
-## Extensions API
+## Extension Interface
 
+The following are properties and method that MediumEditor will attempt to use / call to interact with the extension internally.
+
+### `name` _(string)_
+
+The name to identify the extension by.  This is used for calls to [`MediumEditor.getExtensionByName(name)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#getextensionbynamename) to retrieve the extension.  If not defined, this will be set to whatever identifier was used when passing the extension into MediumEditor via the `extensions` option.
+
+***
+### `init()`
+
+Called by MediumEditor during initialization.  The `.base` property will already have been set to current instance of MediumEditor when this is called. All helper methods will exist as well.
+
+***
+### `checkState(node)`
+
+If implemented, this method will be called one or more times after the state of the editor & toolbar are updated. When the state is updated, the editor does the following:
+
+1. Find the parent node containing the current selection
+2. Call `checkState(node)` on each extension, passing the node as an argument
+3. Get the parent node of the previous node
+4. Repeat steps #2 and #3 until we move outside the parent contenteditable
+
+**Arguments**
+
+1. _**node** (`Node`)_:
+
+  * Current node, within the ancestors of the selection, that is being checked whenever a selection change occurred.
+
+***
+### `destroy()`
+
+If implemented, this method will be called whenever the MediumEditor is being destroyed (via a call to [`MediumEditor.destroy()](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#destroy)).
+
+This gives the extensions the chance to remove any created html, custom event handlers or execute any other cleanup tasks that should be performed.
+
+***
+### `queryCommandState()`
+
+If implemented, this method will be called once on each extension when the state of the editor/toolbar is being updated.
+
+If this method returns a non-null value, the extension will be ignored as the code climbs the dom tree.
+
+If this method returns `true`, and the `setActive()` method is defined on the extension, the `setActive()` method will be called by MediumEditor.
+
+**Returns:** `boolean` OR `null`
+
+***
+### `isActive()`
+
+If implemented, this method will be called when MediumEditor has determined that this extension is 'active' for the current selection.
+
+This may be called when the editor & toolbar are being updated, but only if the `queryCommandState()` or `isAlreadyApplied()` methods are implemented, and when called, return `true`.
+
+**Returns:** `boolean`
+
+***
+### `isAlreadyApplied(node)`
+
+If implemented, this method is similar to `checkState()` in that it will be called repeatedly as MediumEditor moves up the DOM to update the editor & toolbar after a state change.
+
+**NOTE**: 
+
+* This method will NOT be called if `checkState()` has been implemented. 
+* This method will NOT be called if `queryCommandState()` is implemented and returns a non-null value when called.
+
+**Arguments**
+
+1. _**node** (`Node`)_:
+
+  * Node to check for whether the current extension has already been applied.
+
+**Returns:** `boolean`
+
+***
+### `setActive()`
+
+If implemented, this method is called when MediumEditor knows that this extension is currently enabled.
+
+Currently, this method is called when updating the editor & toolbar, and if `queryCommandState()` or `isAlreadyApplied(node)` return true when called.
+
+***
+### `setInactive()`
+
+If implemented, this method is called when MediumEditor knows that this extension has not been applied to the current selection. Curently, this is called at the beginning of each state change for the editor & toolbar. 
+
+After calling this, MediumEditor will attempt to update the extension, either via `checkState()` or the combination of `queryCommandState()`, `isAlreadyApplied(node)`, `isActive()`, and `setActive()`
+
+## Extension Helpers
+
+The following are helpers that are either set by MediumEditor during initialization, or are helper methods which either route calls to the MediumEditor instance or provide common functionality for all extensions.
+
+### `base` _(MediumEditor)_
+
+A reference to the instance of MediumEditor that this extension is part of.
+
+***
+### `window` _(Window)_
+
+A reference to the content window to be used by this instance of MediumEditor
+
+***
+### `document` _(Document)_
+
+A reference to the owner document to be used by this instance of MediumEditor
+
+***
+### `getEditorElements()`
+
+Returns a reference to the array of **elements** monitored by this instance of MediumEditor.
+
+**Returns:** `Array` of `HTMLElement`s
+
+***
+### `getEditorId()`
+
+Returns the unique identifier for this instance of MediumEditor
+
+**Returns:** `Number`
+
+***
+### `getEditorOption(option)`
+
+Returns the value of a specific option used to initialize the MediumEditor object.
+
+**Arguments**
+
+1. _**option** ('String')_
+
+  * Name of the MediumEditor option to retrieve.
+
+**Returns:** Value of the MediumEditor option
+
+## Extension Proxy Methods
+
+* These are methods that are just proxied calls into existing MediumEditor functions:
+
+### `execAction(action, opts)`
+
+Calls [`MediumEditor.execAction(action, opts)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#execactionaction-opts)
+
+### `on(target, event, listener, useCapture)`
+
+Calls [`MediumEditor.on(target, event, listener, useCapture)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#ontarget-event-listener-usecapture)
+
+### `off(target, event, listener, useCapture)`
+
+Calls [`MediumEditor.off(target, event, listener, useCapture)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#offtarget-event-listener-usecapture)
+
+### `subscribe(name, listener)`
+
+Calls [`MediumEditor.subscribe(name, listener)](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#subscribename-listener)
+
+### `trigger(name, data, editable)`
+
+Calls [`MediumEditor.trigger(name, data, editable)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#triggername-data-editable)
 
 # Buttons
 
@@ -174,7 +380,7 @@ For events like `click`, we could always use `currentTarget` and not need to use
 ## Button Extension API
 
 
-# Form Buttons
+# Form ButtonsS
 
 ## Example: Anchor
 
