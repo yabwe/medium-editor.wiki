@@ -367,7 +367,7 @@ Calls [`MediumEditor.off(target, event, listener, useCapture)`](https://github.c
 
 ### `subscribe(name, listener)`
 
-Calls [`MediumEditor.subscribe(name, listener)](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#subscribename-listener)
+Calls [`MediumEditor.subscribe(name, listener)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#subscribename-listener)
 
 ### `trigger(name, data, editable)`
 
