@@ -224,10 +224,28 @@ The following are properties and method that MediumEditor will attempt to use / 
 
 The name to identify the extension by.  This is used for calls to [`MediumEditor.getExtensionByName(name)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#getextensionbynamename) to retrieve the extension.  If not defined, this will be set to whatever identifier was used when passing the extension into MediumEditor via the `extensions` option.
 
+```javascript
+var MyExtension = MediumEditor.Extension.extend({
+  name: 'myextension'
+});
+
+var myExt = new MyExtension();
+
+var editor = new MediumEditor('.editor', {
+  extensions: {
+    'myextension': myExt
+  }
+});
+
+editor.getExtensionByName(`myextension`) === myExt //true
+```
+
 ***
 ### `init()`
 
 Called by MediumEditor during initialization.  The `.base` property will already have been set to current instance of MediumEditor when this is called. All helper methods will exist as well.
+
+See the [code above](#attaching-to-click) for an example of implementing the `init()` method.
 
 ***
 ### `checkState(node)`
@@ -244,6 +262,42 @@ If implemented, this method will be called one or more times after the state of 
 1. _**node** (`Node`)_:
 
   * Current node, within the ancestors of the selection, that is being checked whenever a selection change occurred.
+
+Here's an example of an extension that will add/remove a class to editor elements depending on whether or the current selection is within an element with a custom data attribute:
+
+```javascript
+var EditedExtension = MediumEditor.Extension.extend({
+  name: 'edited',
+  checkState: function (node) {
+    // checkState is called multiple times for each selection change
+    // so only store a value if the attribute was found
+    if (!this.foundAttribute && node.getAttribute('data-edited')) {
+      this.foundAttribute = true;
+    }
+
+    // Once we've moved up the ancestors to the container element
+    // we know we're done iterating up and can add/remove the css class
+    if (MediumEditor.util.isMediumEditorElement(node)) {
+      if (this.foundAttribute) {
+        node.classList.add('edited-text');
+      } else {
+        node.classList.remove('edited-text');
+      }
+      // Make sure the property is not persisted for the next time
+      // selection is updated
+      delete this.foundAttribute;
+    }
+  }
+});
+
+var editedExt = new EditedExtension();
+
+var editor = new MediumEditor('.editor', {
+  extensions: {
+    'edited': editedExt
+  }
+});
+```
 
 ***
 ### `destroy()`
