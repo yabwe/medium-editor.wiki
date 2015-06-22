@@ -44,7 +44,7 @@
 - [Buttons](#buttons)
   - [Example: Highlight Button](#example-highlight-button)
   - [Button Extension API](#button-extension-api)
-- [Form ButtonsS](#form-buttonss)
+- [Form Buttons](#form-buttons)
   - [Example: Anchor](#example-anchor)
   - [From Extension API](#from-extension-api)
 
@@ -380,7 +380,7 @@ Calls [`MediumEditor.trigger(name, data, editable)`](https://github.com/yabwe/me
 ## Button Extension API
 
 
-# Form ButtonsS
+# Form Buttons
 
 ## Example: Anchor
 
