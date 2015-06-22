@@ -431,6 +431,47 @@ Calls [`MediumEditor.trigger(name, data, editable)`](https://github.com/yabwe/me
 
 ## Example: Highlight Button
 
+A simple example that uses [rangy](https://github.com/timdown/rangy) and the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) to support highlighting of text:
+
+```js
+rangy.init();
+
+var Highlighter = MediumEditor.extensions.button.extend({
+  name: 'highlighter',
+
+  init: function () {
+    Extension.prototype.init.apply(this, arguments);
+
+    this.classApplier = rangy.createCssClassApplier("highlight", {
+        elementTagName: 'mark',
+        normalize: true
+    });
+
+    this.button = this.document.createElement('');
+    this.button.classList.add('medium-editor-action');
+    this.button.innerHTML = '<b>H</b>';
+    this.button.title = 'Highlight';
+    this.on(this.button, 'click', this.handleClick.bind(this));
+  },
+
+  handleClick: function (event) {
+    this.classApplier.toggleSelection();
+  },
+
+  checkState: function (node) {
+    if(node.tagName == 'MARK') {
+        this.button.classList.add('medium-editor-button-active');
+    }
+  }
+});
+
+var editor = new MediumEditor('.editor', {
+  extensions: {
+    'highlighter': new Highlighter()
+  }
+});
+```
+
 ## Button Extension API
 
 
