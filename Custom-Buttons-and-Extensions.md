@@ -42,7 +42,7 @@
     - [`subscribe(name, listener)`](#subscribename-listener)
     - [`trigger(name, data, editable)`](#triggername-data-editable)
 - [Buttons](#buttons)
-  - [Example: Highlight Button](#example-highlight-button)
+  - [Example: HighlighterButton](#example-highlighterbutton)
   - [Button Extension API](#button-extension-api)
 - [Form Buttons](#form-buttons)
   - [Example: Anchor](#example-anchor)
