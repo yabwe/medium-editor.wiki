@@ -42,7 +42,7 @@
     - [`subscribe(name, listener)`](#subscribename-listener)
     - [`trigger(name, data, editable)`](#triggername-data-editable)
 - [Buttons](#buttons)
-  - [Example: HighlighterButton](#example-highlighterbutton)
+  - [Example: Highlight Button](#example-highlight-button)
   - [Button Extension API](#button-extension-api)
 - [Form Buttons](#form-buttons)
   - [Example: Anchor](#example-anchor)
@@ -620,7 +620,11 @@ rangy.init();
 
 var HighlighterButton = MediumEditor.extensions.button.extend({
   name: 'highlighter',
-  useQueryState: false,
+  tagNames: ['mark'],
+  contentDefault: '<b>H</b>',
+  contentFA: '<i class="fa fa-paint-brush"></i>',
+  aria: 'Hightlight',
+  action: 'highlight',
 
   init: function () {
     MediumEditor.extensions.button.prototype.init.call(this);
@@ -631,28 +635,15 @@ var HighlighterButton = MediumEditor.extensions.button.extend({
     });
   },
 
-  createButton: function () {
-    var button = this.document.createElement('button');
-    button.classList.add('medium-editor-action');
-    button.innerHTML = '<b>H</b>';
-    button.title = 'Highlight';
-
-    return button;
-  },
-
   handleClick: function (event) {
     this.classApplier.toggleSelection();
-  },
-
-  isAlreadyApplied: function (node) {
-    return node.nodeName.toLowerCase() === 'mark';
   }
 });
-
 var editor = new MediumEditor('.editable', {
   toolbar: {
     buttons: ['bold', 'italic', 'underline', 'highlighter']
   },
+  buttonLabels: 'fontawesome',
   extensions: {
     'highlighter': new HighlighterButton()
   }
