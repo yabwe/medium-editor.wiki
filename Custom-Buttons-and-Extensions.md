@@ -137,7 +137,7 @@ var DisableContextMenuExtension = MediumEditor.Extension.extend({
 We now have an extension named `'disable-context-menu'` which we can pass into MediumEditor like this:
 
 ```js
-new MediumEditor('.editable', {
+var editor = new MediumEditor('.editable', {
   extensions: {
     'disable-context-menu': new DisableContextMenuExtension()
   }
