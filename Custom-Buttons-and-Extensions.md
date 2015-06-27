@@ -366,15 +366,33 @@ The following are helpers that are either set by MediumEditor during initializat
 
 A reference to the instance of MediumEditor that this extension is part of.
 
+For example, if you wanted to save the current selection within MediumEditor to be used later, you could call the following within your extension:
+
+```javascript
+this.base.saveSelection();
+```
+
 ***
 ### `window` _(Window)_
 
-A reference to the content window to be used by this instance of MediumEditor
+A reference to the content window to be used by this instance of MediumEditor.  This maps to the value of the [`contentWindow`](https://github.com/yabwe/medium-editor/wiki/Options#contentwindow) option that is passed into MediumEditor.
+
+For example, if you wanted to get the width of the window that contains this instance of MediumEditor, you could call the following within your extension:
+
+```javascript
+var windowWidth = this.window.innerWidth;
+```
 
 ***
 ### `document` _(Document)_
 
-A reference to the owner document to be used by this instance of MediumEditor
+A reference to the owner document to be used by this instance of MediumEditor.  This maps to the value of the [`ownerDocument`](https://github.com/yabwe/medium-editor/wiki/Options#ownerdocument) option that is passed into MediumEditor.
+
+For example, to create an element in the current document corresponding to this instance of MediumEditor, you would call the following within your extension:
+
+```javascript
+var button = this.document.createElement('button');
+```
 
 ***
 ### `getEditorElements()`
@@ -383,12 +401,47 @@ Returns a reference to the array of **elements** monitored by this instance of M
 
 **Returns:** `Array` of `HTMLElement`s
 
+For example, the following is the destroy method of the Placeholder Extension, which removes an attribute from all editor **elements**:
+
+```javascript
+Placeholder = Extension.extend({
+  // ...
+  destroy: function () {
+    this.getEditorElements().forEach(function (el) {
+      if (el.getAttribute('data-placeholder') === this.text) {
+        el.removeAttribute('data-placeholder');
+      }
+    }, this);
+  },
+  // ...
+});
+```
+
 ***
 ### `getEditorId()`
 
 Returns the unique identifier for this instance of MediumEditor
 
 **Returns:** `Number`
+
+For example, the following is an excerpt from the `createToolbar()` method of the Toolbar extension, which creates the toolbar element and gives it a unique id tied to the editor's unique id:
+
+```javascript
+Placeholder = Extension.extend({
+  // ...
+  createToolbar: function () {
+    var toolbar = this.document.createElement('div');
+
+    toolbar.id = 'medium-editor-toolbar-' + this.getEditorId();
+    toolbar.className = 'medium-editor-toolbar';
+
+    // ...
+
+    return toolbar;
+  },
+  // ...
+});
+```
 
 ***
 ### `getEditorOption(option)`
@@ -403,6 +456,28 @@ Returns the value of a specific option used to initialize the MediumEditor objec
 
 **Returns:** Value of the MediumEditor option
 
+For example, the following is an excerpt from the `getTemplate()` method of the Anchor extension, which checks the [`buttonLabels`](https://github.com/yabwe/medium-editor/wiki/Options#buttonlabels) option MediumEditor to decide the appearance of the 'save' button in the form:
+
+```javascript
+AnchorForm = FormExtension.extend({
+  // ...
+  getTemplate: function () {
+    var template = [
+      '<input type="text" class="medium-editor-toolbar-input" placeholder="', this.placeholderText, '">'
+    ];
+
+    template.push(
+      '<a href="#" class="medium-editor-toolbar-save">',
+      this.getEditorOption('buttonLabels') === 'fontawesome' ? '<i class="fa fa-check"></i>' : this.formSaveLabel,
+      '</a>'
+    );
+
+    // ...
+  },
+  // ...
+});
+```
+
 ## Extension Proxy Methods
 
 * These are methods that are just proxied calls into existing MediumEditor functions:
@@ -411,21 +486,101 @@ Returns the value of a specific option used to initialize the MediumEditor objec
 
 Calls [`MediumEditor.execAction(action, opts)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#execactionaction-opts)
 
+For example, the Button Extension will - by default - call `execAction()` each time a button is clicked, to trigger a command:
+
+```javascript
+Button = Extension.extend({
+  // ...
+  handleClick: function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+
+    var action = this.getAction(); // 'bold', 'italic', etc.
+
+    if (action) {
+      this.execAction(action);
+    }
+  },
+  // ...
+});
+```
+
 ### `on(target, event, listener, useCapture)`
 
 Calls [`MediumEditor.on(target, event, listener, useCapture)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#ontarget-event-listener-usecapture)
+
+This allows extensions to easily attach event handlers to the DOM which will automatically be detached when MediumEditor is destroyed.
+
+For example, when the Anchor Preview Extension detects a `mouseover` event for a link, it will attach to the `mouseout` event for the same link so it can hide the anchor preview:
+
+```javascript
+AnchorPreview = Extension.extend({
+  // ...
+  handleEditableMouseover: function (event) {
+    // ...
+    this.instanceHandleAnchorMouseout = this.handleAnchorMouseout.bind(this);
+    this.on(this.anchorToPreview, 'mouseout', this.instanceHandleAnchorMouseout);
+    // ...
+  },
+  // ...
+});
+```
 
 ### `off(target, event, listener, useCapture)`
 
 Calls [`MediumEditor.off(target, event, listener, useCapture)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#offtarget-event-listener-usecapture)
 
+To compliment the above example for `on(target, event, listener, useCapture)`, when the Anchor Preview Extension detects a `mouseout` event for a link, it will detach the the event handler for `mouseout` until the next time the mouse hovers over the link:
+
+```javascript
+AnchorPreview = Extension.extend({
+  // ...
+  handleAnchorMouseout: function () {
+    this.anchorToPreview = null;
+    this.off(this.activeAnchor, 'mouseout', this.instanceHandleAnchorMouseout);
+    this.instanceHandleAnchorMouseout = null;
+  },
+  // ...
+});
+```
+
 ### `subscribe(name, listener)`
 
 Calls [`MediumEditor.subscribe(name, listener)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#subscribename-listener)
 
+For example, the Keyboard Commands Extension will subscribe to the `editableKeydown` custom event during `init()`, to monitor when keys are pressed while any of the editor **elements** are focused:
+
+```javascript
+KeyboardCommands = Extension.extend({
+  // ...
+  init: function () {
+    Extension.prototype.init.apply(this, arguments);
+
+    this.subscribe('editableKeydown', this.handleKeydown.bind(this));
+    // ...
+  },
+  // ...
+});
+```
+
 ### `trigger(name, data, editable)`
 
 Calls [`MediumEditor.trigger(name, data, editable)`](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#triggername-data-editable)
+
+For example, the Toolbar Extension triggers the `hideToolbar` custom event whenever the toolbar is being hidden:
+
+```javascript
+Toolbar = Extension.extend({
+  // ...
+  hideToolbar: function () {
+    if (this.isDisplayed()) {
+      this.getToolbarElement().classList.remove('medium-editor-toolbar-active');
+      this.trigger('hideToolbar', {}, this.base.getFocusedElement());
+    }
+  },
+  // ...
+});
+```
 
 # Buttons
 
@@ -447,7 +602,7 @@ var Highlighter = MediumEditor.extensions.button.extend({
         normalize: true
     });
 
-    this.button = this.document.createElement('');
+    this.button = this.document.createElement('button');
     this.button.classList.add('medium-editor-action');
     this.button.innerHTML = '<b>H</b>';
     this.button.title = 'Highlight';
