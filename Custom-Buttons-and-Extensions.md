@@ -118,6 +118,10 @@
 
 ## Example: DisableContextMenuExtension
 
+You can find a demo of this example in the source code via [extension-example.html](https://github.com/yabwe/medium-editor/blob/master/demo/extension-example.html).
+
+To interact with the demo, load the page from your fork in a browser via `file://[Medium Editor Source Root]/demo/extension-example.html`
+
 ### Define the Extension
 
 As a simple example, let's create an extension that disables the context menu from appearing when the user right-clicks on the editor.
@@ -140,73 +144,89 @@ new MediumEditor('.editable', {
 });
 ```
 
-### Attaching To Click
+### Attaching To Context Menu Event
 
-To make the extension actually do something, we'll want to attach to the `click` event on any **elements** of the editor.  We can set this up by implementing the `init()` method, which is called on every Extension during setup of MediumEditor:
+To make the extension actually do something, we'll want to attach to the `contextmenu` event on all **elements** of the editor.  We can set this up by implementing the `init()` method, which is called on every Extension during setup of MediumEditor:
 
 ```js
 var DisableContextMenuExtension = MediumEditor.Extension.extend({
   name: 'disable-context-menu',
 
   init: function () {
-    this.base.subscribe('editableClick', this.handleClick.bind(this));
+    this.getEditorElements().forEach(function (element) {
+      this.base.on(element, 'contextmenu', this.handleContextmenu.bind(this));
+    }, this);
   },
 
-  handleClick: function (event, editable) { }
+  handleContextmenu: function (event) { }
 });
 ```
 
 Here, we're leveraging some of the helpers that are available to all Extensions.
 
+* We're using `this.getEditorElements()`, which is a helper function to give us an array containing all **elements** maintained by this editor.
 * We're using `this.base`, which is a reference to the MediumEditor instance.
-* We're using `this.base.subscribe()`, which is a method of MediumEditor for subscribing to custom events.
-* We're using the [`editableClick` custom event](https://github.com/yabwe/medium-editor/wiki/Custom-Events#editableclick), which will automatically attach to the native `click` event, but for all of the **elements** within the editor (since MediumEditor supports passing multiple elements).
+* We're using `this.base.on()`, which is a [method of MediumEditor](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#ontarget-event-listener-usecapture) for attaching to DOM Events. Using this method ensures our event handlers will be detached when MediumEditor is destroyed.
 
 **NOTE**
 
-* There are a few helper methods that allow us to make calls directly into the MediumEditor instance without having to reference `this.base`. One of them is a reference to the `subscribe()` method, so instead of the above code we can just use `this.subscribe('editableClick', this.handleClick.bind(this))`
+* There are a few helper methods that allow us to make calls directly into the MediumEditor instance without having to reference `this.base`. One of them is a reference to the `on()` method, so instead of the above code we can just use `this.on(element, 'contextmenu', this.handleContextmenu.bind(this))` which is what we'll use in the rest of the example.
 
 ### Adding Functionality
 
-So, the last piece we need is to handle the click event and, if it's a right-click, prevent the default action:
+So, the last piece we need is to handle the `contextmenu` event and prevent the default action:
 
 ```js
 var DisableContextMenuExtension = MediumEditor.Extension.extend({
   name: 'disable-context-menu',
 
   init: function () {
-    this.subscribe('editableClick', this.handleClick.bind(this));
+    this.getEditorElements().forEach(function (element) {
+      this.base.on(element, 'contextmenu', this.handleContextmenu.bind(this));
+    }, this);
   },
 
-  handleClick: function (event, editable) { 
-    if ((event.which && event.which === 3) ||
-        (event.button && event.button === 2)) {
-      event.preventDefault();
-    }
+  handleContextmenu: function (event) {
+    event.preventDefault();
   }
 });
 ```
 
-### Leveraging [Custom Event](https://github.com/yabwe/medium-editor/wiki/Custom-Events) Listeners
+Now we have a working extension which prevents the context menu from showing up for any of the **elements**.  Let's add some more functionality to allow for toggling this feature on and off.
 
-Let's say we wanted to allow users to be able to set an attribute on any of the **elements** which would disable our extension (thus allowing right-click).  Since this could happen at any point, we can't just not attach the event handler, we'll need to inspect the editor element on each click.  One way to accomplish this would be to leverage one of the features of custom events, where the 2nd argument is always the editable that triggered the event.  So, let's use the 2nd argument of the custom event listener to detect if a `data-allow-right-click` attribute exists on the element.
+### Leveraging Custom Event Listeners
+
+Let's say we wanted to support toggling on/off the disable-context-menu extension, for a specific **element**, whenever the user presses ESCAPE.  To do this, we'll need to add 2 pieces of functionality:
+
+1. Listen to the `keydown` event on each **element**. For this, we can leverage the built-in [`editableKeyDown` custom event](https://github.com/yabwe/medium-editor/wiki/Custom-Events#editablekeydown).  This allows us to use the 2nd argument of custom event listeners (the active editor **element**) to toggle on/off a `data-allow-context-menu` attribute on the **element**.
+
+2. When the `contextmenu` event fires, we only want to prevent the context menu from appearing if the `data-allow-context-menu` attribute is not present.
 
 ```js
 var DisableContextMenuExtension = MediumEditor.Extension.extend({
   name: 'disable-context-menu',
 
   init: function () {
-    this.subscribe('editableClick', this.handleClick.bind(this));
+    this.getEditorElements().forEach(function (element) {
+      this.on(element, 'contextmenu', this.handleContextmenu.bind(this));
+    }, this);
+    this.subscribe('editableKeydown', this.handleKeydown.bind(this));
   },
 
-  handleClick: function (event, editable) {
-    if (editable.getAttribute('data-allow-right-click')) {
-      return;
-    }
-
-    if ((event.which && event.which === 3) ||
-        (event.button && event.button === 2)) {
+  handleContextmenu: function (event) {
+    if (!event.currentTarget.getAttribute('data-allow-context-menu')) {
       event.preventDefault();
+    }
+  },
+
+  handleKeydown: function (event, editable) {
+    // If the user hits escape, toggle the data-allow-context-menu attribute
+    if (MediumEditor.util.isKey(event, MediumEditor.util.keyCode.ESCAPE)) {
+      if (editable.hasAttribute('data-allow-context-menu')) {
+        editable.removeAttribute('data-allow-context-menu');
+      } else {
+        editable.setAttribute('data-allow-context-menu', true);
+      }
     }
   }
 });
@@ -214,7 +234,7 @@ var DisableContextMenuExtension = MediumEditor.Extension.extend({
 
 **NOTE**
 
-For events like `click`, we could always use `currentTarget` and not need to use the reference to the editable element.  However, there may be times when we want to trigger one of these events manually, and this allows us to specify exactly which editable element we want to trigger the event for.  It's also a handy standardization for events which are more complicated, like the custom `focus` and `blur` events.
+For events like `keydown`, we could always use `currentTarget` and not need to use the reference to the editable element (like how we use the `currentTarget` when handling the `contextmenu` event).  However, there may be times when we want to trigger one of these events manually, and this allows us to specify exactly which editable element we want to trigger the event for.  It's also a handy standardization for events which are more complicated, like the custom `focus` and `blur` events.
 
 ## Extension Interface
 
