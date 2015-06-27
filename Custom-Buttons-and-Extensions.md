@@ -614,38 +614,43 @@ A simple example that uses [rangy](https://github.com/timdown/rangy) and the [CS
 ```js
 rangy.init();
 
-var Highlighter = MediumEditor.extensions.button.extend({
+var HighlighterButton = MediumEditor.extensions.button.extend({
   name: 'highlighter',
+  useQueryState: false,
 
   init: function () {
-    Extension.prototype.init.apply(this, arguments);
+    MediumEditor.extensions.button.prototype.init.call(this);
 
-    this.classApplier = rangy.createCssClassApplier("highlight", {
-        elementTagName: 'mark',
-        normalize: true
+    this.classApplier = rangy.createCssClassApplier('highlight', {
+      elementTagName: 'mark',
+      normalize: true
     });
+  },
 
-    this.button = this.document.createElement('button');
-    this.button.classList.add('medium-editor-action');
-    this.button.innerHTML = '<b>H</b>';
-    this.button.title = 'Highlight';
-    this.on(this.button, 'click', this.handleClick.bind(this));
+  createButton: function () {
+    var button = this.document.createElement('button');
+    button.classList.add('medium-editor-action');
+    button.innerHTML = '<b>H</b>';
+    button.title = 'Highlight';
+
+    return button;
   },
 
   handleClick: function (event) {
     this.classApplier.toggleSelection();
   },
 
-  checkState: function (node) {
-    if(node.tagName == 'MARK') {
-        this.button.classList.add('medium-editor-button-active');
-    }
+  isAlreadyApplied: function (node) {
+    return node.nodeName.toLowerCase() === 'mark';
   }
 });
 
-var editor = new MediumEditor('.editor', {
+var editor = new MediumEditor('.editable', {
+  toolbar: {
+    buttons: ['bold', 'italic', 'underline', 'highlighter']
+  },
   extensions: {
-    'highlighter': new Highlighter()
+    'highlighter': new HighlighterButton()
   }
 });
 ```
