@@ -607,7 +607,11 @@ Toolbar = Extension.extend({
 
 # Buttons
 
-## Example: Highlight Button
+You can find a demo of this example in the source code via [button-example.html](https://github.com/yabwe/medium-editor/blob/master/demo/button-example.html).
+
+To interact with the demo, load the page from your fork in a browser via `file://[Medium Editor Source Root]/demo/button-example.html`
+
+## Example: HighlighterButton
 
 A simple example that uses [rangy](https://github.com/timdown/rangy) and the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) to support highlighting of text:
 
