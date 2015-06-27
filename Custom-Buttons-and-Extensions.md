@@ -120,7 +120,9 @@
 
 You can find a demo of this example in the source code via [extension-example.html](https://github.com/yabwe/medium-editor/blob/master/demo/extension-example.html).
 
-To interact with the demo, load the page from your fork in a browser via `file://[Medium Editor Source Root]/demo/extension-example.html`
+To interact with the demo, load the page from your fork in a browser via: 
+
+`file://[Medium Editor Source Root]/demo/extension-example.html`
 
 ### Define the Extension
 
@@ -609,7 +611,9 @@ Toolbar = Extension.extend({
 
 You can find a demo of this example in the source code via [button-example.html](https://github.com/yabwe/medium-editor/blob/master/demo/button-example.html).
 
-To interact with the demo, load the page from your fork in a browser via `file://[Medium Editor Source Root]/demo/button-example.html`
+To interact with the demo, load the page from your fork in a browser via: 
+
+`file://[Medium Editor Source Root]/demo/button-example.html`
 
 ## Example: HighlighterButton
 
