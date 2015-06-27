@@ -13,7 +13,6 @@ var editor = new MediumEditor('.editor', {
 
 - [Core Options](#core-options)
     - [`activeButtonClass`](#activebuttonclass)
-    - [`allowMultiParagraphSelection`](#allowmultiparagraphselection)
     - [`buttonLabels`](#buttonlabels)
     - [`contentWindow`](#contentwindow)
     - [`delay`](#delay)
@@ -26,6 +25,7 @@ var editor = new MediumEditor('.editor', {
     - [`spellcheck`](#spellcheck)
     - [`targetBlank`](#targetblank)
 - [Toolbar options](#toolbar-options)
+    - [`allowMultiParagraphSelection`](#allowmultiparagraphselection)
     - [`buttons`](#buttons)
     - [`diffLeft`](#diffleft)
     - [`diffTop`](#difftop)
@@ -100,12 +100,6 @@ var editor = new MediumEditor('.editable', {
 **Default:** `'medium-editor-button-active'`
 
 CSS class added to active buttons in the toolbar.
-
-***
-#### `allowMultiParagraphSelection`
-**Default:** `true`
-
-Enables the toolbar when selecting multiple paragraphs/block elements.
 
 ***
 #### `buttonLabels`
@@ -193,6 +187,7 @@ var editor = new MediumEditor('.editable', {
     toolbar: {
         /* These are the default options for the toolbar,
            if nothing is passed this is what is used */
+        allowMultiParagraphSelection: true,
         buttons: ['bold', 'italic', 'underline', 'anchor', 'h2', 'h3', 'quote'],
         diffLeft: 0,
         diffTop: -10,
@@ -208,6 +203,12 @@ var editor = new MediumEditor('.editable', {
     }
 });
 ```
+
+***
+#### `allowMultiParagraphSelection`
+**Default:** `true`
+
+enables/disables whether the toolbar should be displayed when selecting multiple paragraphs/block elements.
 
 ***
 #### `buttons`
