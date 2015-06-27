@@ -340,9 +340,12 @@ If this method returns `true`, and the `setActive()` method is defined on the ex
 ***
 ### `isActive()`
 
-If implemented, this method will be called when MediumEditor has determined that this extension is 'active' for the current selection.
+If implemented, this method will be called from MediumEditor to determine whether the button has already been set as 'active'. 
 
-This may be called when the editor & toolbar are being updated, but only if the `queryCommandState()` or `isAlreadyApplied()` methods are implemented, and when called, return `true`.
+If it returns `true`, this extension/button will be skipped for checking its active state as MediumEditor responds to the change in selection.
+
+If it returns `false`, `isAlreadyApplied()` will still be passed each ancestor element as the MediumEditor code climbs the DOM hierarchy to respond to the change in selection.
+
 
 **Returns:** `boolean`
 
