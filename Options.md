@@ -66,7 +66,7 @@ var editor = new MediumEditor('.editor', {
     - [`autoLink`](#autolink)
   - [Enabling Auto Link](#enabling-auto-link)
 - [Image Dragging Options](#image-dragging-options)
-    - [`imageDragging'](#imagedragging)
+    - [`imageDragging`](#imagedragging)
   - [Disabling Image Dragging](#disabling-image-dragging)
 - [Options Example:](#options-example)
 
