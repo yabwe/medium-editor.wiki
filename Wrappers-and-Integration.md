@@ -33,6 +33,12 @@ medium-editor for plastiq by [@featurist](https://github.com/featurist)
 * **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
 * **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
 
+## Polymer integration
+
+A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
+
+* **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
+
 # Tutorials
 
 ## Laravel
