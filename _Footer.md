@@ -1,7 +1,7 @@
 ***
 
 
-![mediumeditor](https://cloud.githubusercontent.com/assets/2444240/8712185/1ed9688e-2b27-11e5-85ce-18299fb7b0fb.png)
+![mediumeditor](https://cloud.githubusercontent.com/assets/2444240/8712243/ea988b08-2b27-11e5-86f9-cf620b7abc21.png)
 
 *** 
 
