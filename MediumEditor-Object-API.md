@@ -65,20 +65,66 @@ Set of [custom options](https://github.com/yabwe/medium-editor/wiki/Options) use
 
 ***
 ### `destroy()`
-_tears down the editor if already setup, removing all DOM elements and event handlers_
+
+Tear down the editor if already setup by doing the following:
+* Calling the `destroy()` method on each extension within the editor. This should allow all extension to be torn down and cleaned up, including the toolbar and its elements.
+* Detaching all event listeners from the DOM
+* Detaching all references to custom event listeners
+* Remove any custom attributes from the editor **elements**
+* Unhide any `<textarea>` elements and remove any created `<div>` elements created for `<textarea>` elements.
 
 ***
 ### `setup()`
-_rebuilds the editor if it has already been destroyed, recreating DOM elements and attaching event handlers_
 
+Initialize this instance of the editor if it has been destroyed.  This will reuse the `elements` selector and `options` object passed in when the editor was instantiated.
+
+***
 ## Event Functions
 
 ### `on(target, event, listener, useCapture)`
-_attach a listener to a DOM event which will be detached when MediumEditor is deactivated_
+
+Attaches an event listener to specific element via the browser's built-in `addEventListener(type, listener, useCapture)` API.  However, this helper method also ensures that when MediumEditor is destroyed, this event listener will be automatically be detached from the DOM.
+
+**Arguments**
+
+1. _**target** (`HTMLElement`)_:
+
+  * Element to attach listener to via `addEventListener(type, listener, useCapture)`
+
+2. _**event** (`String`)_: 
+
+  * type argument for `addEventListener(type, listener, useCapture)`
+
+3. _**listener** (`function`)_:
+
+   * listener argument for `addEventListener(type, listener, useCapture)`
+
+4. _**useCapture** (`boolean`)_:
+
+   * useCapture argument for `addEventListener(type, listener, useCapture)`
 
 ***
 ### `off(target, event, listener, useCapture)`
-_detach a listener to a DOM event that was attached via on()_
+
+Detach an event listener from a specific element via the browser's built-in `removeEventListener(type, listener, useCapture)` API.
+
+**Arguments**
+
+1. _**target** (`HTMLElement`)_:
+
+  * Element to detach listener from via `removeEventListener(type, listener, useCapture)`
+
+2. _**event** (`String`)_: 
+
+  * type argument for `removeEventListener(type, listener, useCapture)`
+
+3. _**listener** (`function`)_:
+
+   * listener argument for `removeEventListener(type, listener, useCapture)`
+
+4. _**useCapture** (`boolean`)_:
+
+   * useCapture argument for `removeEventListener(type, listener, useCapture)`
 
 ***
 ### `subscribe(name, listener)`
