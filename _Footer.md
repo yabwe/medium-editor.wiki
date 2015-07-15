@@ -1,4 +1,4 @@
-![mediumeditor](https://cloud.githubusercontent.com/assets/2444240/8712243/ea988b08-2b27-11e5-86f9-cf620b7abc21.png)
+![mediumeditor](https://cloud.githubusercontent.com/assets/2444240/8712265/369c8662-2b28-11e5-8af9-5366f1f1bdad.png)
 *** 
 **[** [Home](https://github.com/yabwe/medium-editor) **]** **[** [Demo](https://yabwe.github.io/medium-editor/) **]**
 
