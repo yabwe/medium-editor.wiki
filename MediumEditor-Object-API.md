@@ -16,9 +16,9 @@
 - [Selection Functions](#selection-functions)
   - [`checkSelection()`](#checkselection)
   - [`exportSelection()`](#exportselection)
-  - [`importSelection(selectionState)`](#importselectionselectionstate)
+  - [`importSelection(selectionState, favorLaterSelectionAnchor)`](#importselectionselectionstate-favorlaterselectionanchor)
   - [`getFocusedElement()`](#getfocusedelement)
-  - [`getSelectionParentElement(range)`](#getselectionparentelementrange)
+  - [`getSelectedParentElement(range)`](#getselectedparentelementrange)
   - [`restoreSelection()`](#restoreselection)
   - [`saveSelection()`](#saveselection)
   - [`selectAllContents()`](#selectallcontents)
@@ -174,6 +174,8 @@ Detaches a custom event listener for the specified custom event name.
 
 Manually triggers a custom event.
 
+**Arguments**
+
 1. _**name** (`String`)_:
 
   * Name of the custom event to trigger.
@@ -186,51 +188,80 @@ Manually triggers a custom event.
 
   * The `<div contenteditable=true></div>` element to pass to all of the listeners to this custom event.
 
+***
 ## Selection Functions
 
 ### `checkSelection()`
-_manually trigger an update of the toolbar and extensions based on the current selection_
+
+If the toolbar is enabled, manually forces the toolbar to update based on the user's current selection.  This includes hiding/showing the toolbar, positioning the toolbar, and updating the enabled/disable state of the toolbar buttons.
 
 ***
 ### `exportSelection()`
-_return a data representation of the selected text, which can be applied via importSelection()_
+
+Returns a data representation of the selected text, which can be applied via `importSelection(selectionState)`.  This data will include the beginning and end of the selection, as well as which of the editor **elements** the selection was within.
 
 ***
-### `importSelection(selectionState)`
-_restore the selection using a data representation of previously selected text (ie value returned by exportSelection())_
+### `importSelection(selectionState, favorLaterSelectionAnchor)`
+
+Restores the selection using a data representation of previously selected text (ie value returned by `exportSelection()`).
+
+**Arguments**
+
+1. _**selectionState** (`Object`)_:
+
+  * Data representing the state of the selection to restore.
+
+2. _**favorLaterSelectionAnchor** (`boolen`)_: 
+
+  * If `true`, import the cursor immediately subsequent to an anchor tag if it would otherwise be placed right at the trailing edge inside the anchor. THis cursor positioning, even though visually equivalent to the user, can affect behavior in Internet Explorer.
 
 ***
 ### `getFocusedElement()`
-_returns an element if any contenteditable element monitored by MediumEditor currently has focused_
+
+Returns a reference to the editor **element** that currently has focus (if the editor has focus).
 
 ***
-### `getSelectionParentElement(range)`
-_get the parent contenteditable element that contains the current selection_
+### `getSelectedParentElement(range)`
+
+Returns a reference to the editor **element** that the user's selection is currently within.
 
 ***
 ### `restoreSelection()`
-_restore the selection to what was selected the last time saveSelection() was called_
+
+Restores the selection to what was selected the last time `saveSelection()` was called.
 
 ***
 ### `saveSelection()`
-_internally store the set of selected text_
+
+Internally stores the user's current selection.  This can be restored by calling `restoreSelection()`.
 
 ***
 ### `selectAllContents()`
-_expands the selection to contain all text within the focused contenteditable_
+
+Expands the selection to contain all text within the focused editor **element**.
 
 ***
 ### `selectElement(element)`
-_change selection to be a specific element and update the toolbar to reflect the selection_
+
+Change the user's selection to select the contents of the provided element and update the toolbar to reflect this change.
+
+**Arguments**
+
+1. _**element** (`HTMLElement`)_:
+
+  * DOM Element -- which is a descendant of one of the editor's **elements** -- to select.
 
 ***
 ### `stopSelectionUpdates()`
-_stop the toolbar from updating to reflect the state of the selected text_
+
+Stop the toolbar from updating to reflect changes in the user's selection.
 
 ***
 ### `startSelectionUpdates()`
-_put the toolbar back into its normal updating state_
 
+Enable the toolbar to start updating based on the user's selection, after a call to `stopSelectionUpdates()`
+
+***
 ## Editor Action Functions
 
 ### `cleanPaste(text)`
