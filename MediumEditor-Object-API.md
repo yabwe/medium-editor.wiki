@@ -283,15 +283,31 @@ _replace the current selection with html_
 ### `queryCommandState(action)`
 _wrapper around the browser's built in `document.queryCommandState(action)` for checking whether a specific action has already been applied to the selection._
 
+***
 ## Helper Functions
 
 ### `delay(fn)` 
-_delay any function from being executed by the amount of time passed as the **delay** option_
+
+Delay any function from being executed by the amount of time passed as the **delay** option.
+
+**Arguments**
+
+1. _**fn** (`function`)_:
+
+  * Function to delay execution for.
 
 ***
 ### `getExtensionByName(name)`
-_get a reference to an extension with the specified name_
+
+Get a reference to an extension with the specified name.
+
+**Arguments**
+
+1. _**name** (`String`)_:
+
+  * The name of the extension to retrieve (ie `toolbar`).
 
 ***
 ### `serialize()`
-_returns a JSON object with elements contents_
+
+Returns a JSON object including the content of each of the **elements** inside the editor.
