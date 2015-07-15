@@ -311,3 +311,5 @@ Get a reference to an extension with the specified name.
 ### `serialize()`
 
 Returns a JSON object including the content of each of the **elements** inside the editor.
+
+***
