@@ -1,6 +1,5 @@
 [Home](https://github.com/yabwe/medium-editor) | [Demo](https://yabwe.github.io/medium-editor/)
 
-
 API Docs  | Information / References
 ------------- | -------------
 [MediumEditor Object API](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API)  | [Creating Custom Buttons & Extension](https://github.com/yabwe/medium-editor/wiki/Custom-Buttons-and-Extensions)
