@@ -2,8 +2,8 @@
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Overview](#extensions-v500)
   - [What is an Extension?](#what-is-an-extension)
       - [Examples of functionality that are implemented via built-in extensions:](#examples-of-functionality-that-are-implemented-via-built-in-extensions)
       - [Examples of custom built external extensions:](#examples-of-custom-built-external-extensions)
@@ -43,7 +43,25 @@
     - [`trigger(name, data, editable)`](#triggername-data-editable)
 - [Buttons](#buttons)
   - [Example: HighlighterButton](#example-highlighterbutton)
+  - [Define the Extension](#define-the-extension-1)
+  - [Create and Display a Button](#create-and-display-a-button)
+  - [Improve Appearance](#improve-appearance)
+  - [Handle Button Click](#handle-button-click)
+  - [Respond to Selection](#respond-to-selection)
+  - [Leverage Existing Button Code](#leverage-existing-button-code)
+  - [Button Interface](#button-interface)
+    - [`getButton()`](#getbutton)
   - [Button Extension API](#button-extension-api)
+    - [`action` _(string)_](#action-_string_)
+    - [`aria` _(string)_](#aria-_string_)
+    - [`tagNames` _(Array)_](#tagnames-_array_)
+    - [`style` _(Object)_](#style-_object_)
+    - [`useQueryState` _(boolean)_](#usequerystate-_boolean_)
+    - [`contentDefault` _(string)_](#contentdefault-_string_)
+    - [`contentFA` _(string)_](#contentfa-_string_)
+    - [`classList` _(Array)_](#classlist-_array_)
+    - [`attrs` _(Object)_](#attrs-_object_)
+    - [`handleClick(event)` _(function)_](#handleclickevent-_function_)
 - [Form Buttons](#form-buttons)
   - [Example: Anchor](#example-anchor)
   - [From Extension API](#from-extension-api)
