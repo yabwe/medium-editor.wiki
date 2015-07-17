@@ -170,7 +170,7 @@ Here, we're leveraging some of the helpers that are available to all Extensions.
 * We're using `this.base`, which is a reference to the MediumEditor instance.
 * We're using `this.base.on()`, which is a [method of MediumEditor](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API#ontarget-event-listener-usecapture) for attaching to DOM Events. Using this method ensures our event handlers will be detached when MediumEditor is destroyed.
 
-**NOTE**
+**NOTE:**
 
 * There are a few helper methods that allow us to make calls directly into the MediumEditor instance without having to reference `this.base`. One of them is a reference to the `on()` method, so instead of the above code we can just use `this.on(element, 'contextmenu', this.handleContextmenu.bind(this))` which is what we'll use in the rest of the example.
 
@@ -234,10 +234,11 @@ var DisableContextMenuExtension = MediumEditor.Extension.extend({
 });
 ```
 
-**NOTE**
+**NOTE:**
 
 For events like `keydown`, we could always use `currentTarget` and not need to use the reference to the editable element (like how we use the `currentTarget` when handling the `contextmenu` event).  However, there may be times when we want to trigger one of these events manually, and this allows us to specify exactly which editable element we want to trigger the event for.  It's also a handy standardization for events which are more complicated, like the custom `focus` and `blur` events.
 
+***
 ## Extension Interface
 
 The following are properties and method that MediumEditor will attempt to use / call to interact with the extension internally.
@@ -356,7 +357,7 @@ If it returns `false`, `isAlreadyApplied()` will still be passed each ancestor e
 
 If implemented, this method is similar to `checkState()` in that it will be called repeatedly as MediumEditor moves up the DOM to update the editor & toolbar after a state change.
 
-**NOTE**: 
+**NOTE:**
 
 * This method will NOT be called if `checkState()` has been implemented. 
 * This method will NOT be called if `queryCommandState()` is implemented and returns a non-null value when called.
@@ -609,26 +610,256 @@ Toolbar = Extension.extend({
 
 # Buttons
 
+Buttons are a specific type of extension which will render a button into the toolbar, allowing for custom logic to run whenever the button is clicked.  The extension framework also allows the button extension to respond to the user's selection each time the selection changes to do things such as 'activate/deactivate' the button.  This allows for things like having the Bold button be 'activated' whenever the user's selection includes already bold text, or 'inactive' if the selection is not already bold.
+
+## Example: HighlighterButton
+
 You can find a demo of this example in the source code via [button-example.html](https://github.com/yabwe/medium-editor/blob/master/demo/button-example.html).
 
 To interact with the demo, load the page from your fork in a browser via: 
 
 `file://[Medium Editor Source Root]/demo/button-example.html`
 
-## Example: HighlighterButton
+## Define the Extension
 
-A simple example that uses [rangy](https://github.com/timdown/rangy) and the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) to support highlighting of text:
+As a simple example, let's create a button extension that will highlight the selected text by wrapping the selection in a `<mark>` element.  Whenever the user selects text which is already within a `<mark>` tag, the button should appear as 'active'.  If the text is already wrapped within a `<mark>` element, clicking the 'active' button will 'un-highlight' the text by removing the wrapping `<mark>` tag.
+
+To start, we need to define the new extension and create a button which can appear in the toolbar:
+
+```js
+var HighlighterButton = MediumEditor.Extension.extend({
+  name: 'highlighter'
+});
+```
+
+We now have an extension named `'highlighter'` which we can pass into MediumEditor like this.
+
+```js
+var editor = new MediumEditor('.editable', {
+  toolbar: {
+    buttons: ['bold', 'italic', 'underline', 'highlighter']
+  },
+  extensions: {
+    'highlighter': new HighlighterButton()
+  }
+});
+```
+
+**NOTE:** 
+
+In order for the toolbar to look for a button to add to the toolbar, the name of the extension must be passed in the `toolbar.buttons` array.
+
+## Create and Display a Button
+
+Now that we have a base extension, we need to create an actual button element which can appear in the toolbar.
+
+**CODE:**
+```js
+var HighlighterButton = MediumEditor.Extension.extend({
+  name: 'highlighter',
+
+  init: function () {
+    this.button = this.document.createElement('button');
+    this.button.classList.add('medium-editor-action');
+    this.button.innerHTML = '<b>H</b>';
+  },
+
+  getButton: function () {
+    return this.button;
+  }
+});
+```
+
+**PREVIEW:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-01.png" /></p>
+
+Here, we're implementing the the `init()` method to create our button, and then implementing the `getButton()` method as an accessor for our created button element.
+
+After all the extensions are created, the toolbar will loop through the list of the `buttons` passed in via the `toolbar.buttons` option.  For each button name in that list, it will retrieve the extension with that name and see if it has implemented a `getButton()` method.  If it has, it will take the element returned by this and append it to the toolbar.
+
+As a result, whenever we run our code and highlight some text, we now have 4 buttons: Bold, Italic, Underline, and our custom Highlighter button.
+
+## Improve Appearance
+
+Since all of MediumEditor's built-in buttons have font-awesome icons, let's enable font-awesome icons and update our button to use a font-awesome icon as well as have a tooltip on hover.
+
+**CODE:**
+```js
+var HighlighterButton = MediumEditor.Extension.extend({
+  name: 'highlighter',
+
+  init: function () {
+    this.button = this.document.createElement('button');
+    this.button.classList.add('medium-editor-action');
+    this.button.innerHTML = '<i class="fa fa-paint-brush"></i>';
+    this.button.title = 'Highlight';
+  },
+
+  getButton: function () {
+    return this.button;
+  }
+});
+
+// Code for initializing MediumEditor
+var editor = new MediumEditor('.editable', {
+  toolbar: {
+    buttons: ['bold', 'italic', 'underline', 'highlighter']
+  },
+  buttonLabels: 'fontawesome', // use font-awesome icons for other buttons
+  extensions: {
+    'highlighter': new HighlighterButton()
+  }
+});
+```
+
+**PREVIEW:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-02.png" /></p>
+
+To change the apperances, we have:
+
+1. Changed the `innerHTML` of our button to be `<i class="fa fa-paint-brush"></i>` in the `init()` method
+1. Added 'Highlight' as a title attribute to enable the tooltip
+1. Passed the `buttonLabels: 'fontawesome'` option when initializing MediumEditor to enable font-awesome icons for all buttons in the toolbar
+
+## Handle Button Click
+
+Now let's make the button actually do something.  To do this, we'll be using a great open source library called [rangy](https://github.com/timdown/rangy) created by [Tim Down](https://github.com/timdown).  We'll be using the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) which allows us to wrap the selection in a specific element type.
+
+**CODE:**
+```js
+rangy.init();
+
+var HighlighterButton = MediumEditor.Extension.extend({
+  name: 'highlighter',
+
+  init: function () {
+    this.classApplier = rangy.createCssClassApplier('highlight', {
+        elementTagName: 'mark',
+        normalize: true
+    });
+    
+    this.button = this.document.createElement('button');
+    this.button.classList.add('medium-editor-action');
+    this.button.innerHTML = '<i class="fa fa-paint-brush"></i>';
+    this.button.title = 'Highlight';
+
+    this.on(this.button, 'click', this.handleClick.bind(this));
+  },
+
+  getButton: function () {
+    return this.button;
+  },
+
+  handleClick: function (event) {
+    this.classApplier.toggleSelection();
+  }
+});
+```
+
+**BEFORE:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-02.png" /></p>
+
+**AFTER:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-03.png" /></p>
+
+In order to initialize **rangy**, we've added a call to `rangy.init()` before the definition of our button extension, and we've also created an instance of the **CSS Class Applier** in the `init()` method.  We're creating a **CSS Class Applier** which will create a `<mark>` element with a `'highlight'` class on it.
+
+In addition to initializing **rangy**, we've attached an event listener for the 'click' event of the button via the `this.on()` helper which we get by extending `MediumEditor.Extension`.  Our 'click' handler will then call the `toggleSelection()` method of the **CSS Class Applier**, which will then wrap the selection in a `<mark>` element.
+
+After highlighting the text and clicking the button, the text now appears highlighted (see above).  You can see the resulting HTML below:
+
+**HTML:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-04.png" /></p>
+
+**NOTE:** 
+
+A great convienience of using the `toggleSelection()` method of the **CSS Class Applier** is that it will also unwrap the selection.  So, since we're always calling `toggleSelection()` when the button is clicked, if you highlight the same text and click the button again, the text will go back to normal and the `<mark>` element will be removed.
+
+## Respond to Selection
+
+The last piece of functionality we want is to have the button's appearance respond to what the user has selected.  We want the button to appear as 'active' if the selection occurs inside of a `<mark>` element, and we want to the button to appear as `inactive` if the selection is outside of a `<mark>` element.
+
+**CODE:**
+```js
+rangy.init();
+
+var HighlighterButton = MediumEditor.Extension.extend({
+  name: 'highlighter',
+
+  init: function () {
+    this.classApplier = rangy.createCssClassApplier('highlight', {
+        elementTagName: 'mark',
+        normalize: true
+    });
+    
+    this.button = this.document.createElement('button');
+    this.button.classList.add('medium-editor-action');
+    this.button.innerHTML = '<i class="fa fa-paint-brush"></i>';
+    this.button.title = 'Highlight';
+
+    this.on(this.button, 'click', this.handleClick.bind(this));
+  },
+
+  getButton: function () {
+    return this.button;
+  },
+
+  handleClick: function (event) {
+    this.classApplier.toggleSelection();
+  },
+
+  isAlreadyApplied: function (node) {
+    return node.nodeName.toLowerCase() === 'mark';
+  },
+
+  isActive: function () {
+    return this.button.classList.contains('medium-editor-button-active');
+  },
+
+  setInactive: function () {
+    this.button.classList.remove('medium-editor-button-active');
+  },
+
+  setActive: function () {
+    this.button.classList.add('medium-editor-button-active');
+  }
+});
+```
+
+**SELECTION IS HIGHLIGHTED:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-05.png" /></p>
+
+**SELECTION IS NOT HIGHLIGHTED:**
+<p align="center"><img src="http://yabwe.github.io/medium-editor/img/button-example-06.png" /></p>
+
+As shown above, now our button responds to what the user has selected.  To make this final piece work, we've implemented 4 extension methods:
+
+1. **isAlreadyApplied(node)**
+  * This will be called on each element which contains the user's selection, starting with the lowest element and climbing its ancestors.  If any of these elements are a `<mark>` element, we return `true` since that means the selection is higlighted.
+1. **isActive()**
+  * This should return whether the button is already active.  We check this by seeing if the `'medium-editor-button-active'` class already exists on the toolbar button. 
+1. **setActive()**
+  * This is called when we should make our button active (add the '`medium-editor-button-active'` class)
+1. **setInactive()**
+  * This is called when we should make our button inactive (remove the `'medium-editor-button-active'` class)
+
+## Leverage Existing Button Code
+
+Since a lot of the built-in buttons for MediumEditor do very similar things, we can leverage a large portion of the existing button code to help reduce the amount of code we need for our extension.  To take advantage of this, we can extend from the `MediumEditor.extensions.button` extension and re-use much of the functionality.  You can find this code in [`button.js`](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/button.js).
+
+The result is a HighlighterButton extension which requires significantly less custom code:
 
 ```js
 rangy.init();
 
 var HighlighterButton = MediumEditor.extensions.button.extend({
   name: 'highlighter',
-  tagNames: ['mark'],
-  contentDefault: '<b>H</b>',
-  contentFA: '<i class="fa fa-paint-brush"></i>',
-  aria: 'Hightlight',
-  action: 'highlight',
+
+  tagNames: ['mark'], // nodeName which indicates the button should be 'active' when isAlreadyApplied() is called
+  contentDefault: '<b>H</b>', // default innerHTML of the button
+  contentFA: '<i class="fa fa-paint-brush"></i>', // innerHTML of button when 'fontawesome' is being used
+  aria: 'Hightlight', // used as both aria-label and title attributes
+  action: 'highlight', // used as the data-action attribute of the button
 
   init: function () {
     MediumEditor.extensions.button.prototype.init.call(this);
@@ -643,23 +874,250 @@ var HighlighterButton = MediumEditor.extensions.button.extend({
     this.classApplier.toggleSelection();
   }
 });
-var editor = new MediumEditor('.editable', {
-  toolbar: {
-    buttons: ['bold', 'italic', 'underline', 'highlighter']
-  },
-  buttonLabels: 'fontawesome',
-  extensions: {
-    'highlighter': new HighlighterButton()
-  }
-});
 ```
 
+The built-in functionality we were able to take advantage of includes:
+
+1. **getButton()**
+  * The default button implementation will ensure the button is created using configurable custom options
+1. **Button element properties**
+  * `contentDefault`: default innerHTML of the button
+  * `contentFA`: innerHTML of the button when 'fontawesome' is being used
+  * `aria`: used as both the aria-label and title attributes of the button
+  * `action`: the value of the `data-action` attribute of the button
+1. **handleClick**
+  * The default button implementation will attach the `handleClick` method as an event listener to the 'click' event of the button.  We've overriden `handleClick()` to do our own custom logic using the **CSS Class Applier**.
+1. **isAlreadyApplied()** and **tagNames**
+  * The default implementation of `isAlreadyApplied()` will use the `tagNames` array of element names to decide whether the button is implemented or not.  If a node with one of these `tagNames` is found, the button will be activated.
+1. **isActive()**, **setActive()**, and **setInactive()**
+  * The default button extension implements each of these methods, using whatever css class is configured as the `activeButtonClass` in MediumEditor (`'medium-editor-buttn-active'` by default)
+
+***
+## Button Interface
+
+The only method that defines an extension as a **Button Extension** is the `getButton()` method. As long as the name of the **Button Extension** is passed via the `toolbar.buttons` option, and the `getButton()` method is implemented, then the toolbar will treat the extension as a **Button Extension**
+
+### `getButton()`
+
+If the name of an extension appears in the `toolbar.buttons` option, the MediumEditor toolbar will attempt to call this `getButton()` method on the extension. The `HTMLElement` returned by this method will be appended to the toolbar.
+
+The `getButton()` method on each button will be called and appended to the toolbar in the order that they were specified in the `toolbar.buttons` option.
+
+***
 ## Button Extension API
 
+The following are properties and methods of the built-in button extension implementation (`MediumEditor.extensions.button`) that can be reused and/or overriden to make custom button extensions easier to create.
+
+### `action` _(string)_
+
+By default, the action argument to pass to MediumEditor.execAction() when the button is clicked.
+
+The value of this will also be set as the value of the `data-action` attribute which will be set on the button.
+
+**Example:**
+
+The following would create a custom button extension which would 'bold' text via the built-in 'bold' support in the browser:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  action: 'bold'
+  
+  // ... other properties/methods ...
+})
+```
+
+***
+### `aria` _(string)_
+
+The value to add as both the `aria-label` and `title` attributes of the button.
+
+**Example:**
+
+The following would create a custom button extension which would have `'bold text'` as both the `aria-label` and the `title` attribute of the button in the toolbar:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  aria: 'bold text'
+  
+  // ... other properties/methods ...
+})
+```
+
+***
+### `tagNames` _(Array)_
+        
+Array of element tag names that would indicate that this button has already been applied. If this action has already been applied, the button will be displayed as 'active' in the toolbar.
+
+**NOTE:** 
+
+`tagNames` is not used if `useQueryState` is set to `true`.
+
+**Example:**
+
+The following would create a custom button extension which would be 'active' in the toolbar if the selection is within a `<b>` or a `<strong>` tag:
+      
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  useQueryState: false,
+
+  tagNames: ['b', 'strong'],
+  
+  // ... other properties/methods ...
+})
+```
+
+***
+### `style` _(Object)_
+
+A pair of css property & value(s) that indicate that this button has already been applied. If this action has already been applied, the button will be displayed as 'active' in the toolbar.
+
+**Properties of this object:**
+
+* **prop** *[String]*: name of the css property
+* **value** *[String]*: value(s) of the css property (multiple values can be separated by a '|')
+
+**NOTE:** 
+
+`style` is not used if `useQueryState` is set to `true`.
+
+**Example:**
+
+The following would create a custom button extension which would be 'active' in the toolbar if the `font-weight` was either `700` of `'bold'`:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  useQueryState: false,
+
+  style: {
+    prop: 'font-weight',
+    value: '700|bold'
+  },
+  
+  // ... other properties/methods ...
+})
+```
+
+***
+### `useQueryState` _(boolean)_
+
+Enables/disables whether this button should use the built-in `document.queryCommandState()` method to determine whether the action has already been applied.  If the action has already been applied, the button will be displayed as 'active' in the toolbar.
+
+**Example:**
+
+The following would create a custom button extension which would be enabled if the browser decided the text was 'bold':
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  action: 'bold',
+  useQueryState: true,
+
+  // ... other properties/methods ...
+})
+```
+
+For Example: For 'bold', if this is set to true, the code will call `document.queryCommandState('bold')` which will return `true` if the browser thinks the text is already bold, and `false` otherwise.
+
+***
+### `contentDefault` _(string)_
+
+Default innerHTML to put inside the button
+
+***
+### `contentFA` _(string)_
+
+The innerHTML to use for the content of the button if the `buttonLabels` option for MediumEditor is set to `'fontawesome'`
+
+**Example:**
+
+The following is pulled from the HighlightButton example, which defines a button for both the default case, and when `fontawesome` icons are being used.
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  contentDefault: '<b>H</b>',
+  contentFA: '<i class="fa fa-paint-brush"></i>',
+
+  // ... other properties/methods ...
+})
+```
+
+***
+### `classList` _(Array)_
+
+An array of classNames (strings) to be added to the button.
+
+**Example:**
+
+The following would create a custom button extension where the button element in the toolbar would have both a `custom-button` and a `custom-extension` class:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  classList: ['custom-button', 'custom-extension'],
+
+  // ... other properties/methods ...
+})
+```
+
+***
+### `attrs` _(Object)_
+
+A set of key-value pairs to add to the button as custom attributes.
+
+**Example:**
+
+The following would create a custom button extension where the button element in the toolbar would have a `data-is-custom` attribute set to `true`:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  attrs: {
+    'data-is-custom': 'true'
+  },
+
+  // ... other properties/methods ...
+})
+```
+
+***
+### `handleClick(event)` _(function)_
+
+The event listener called when the button is clicked.  The default built-in button will call `this.execAction(action)` when the button is clicked.
+
+**Example:**
+
+The following would create a custom button extension where the button would prompt the user for an action to execute:
+
+```js
+var CustomButtonExtension = MediumEditor.extensions.button.extend({
+  name: 'custom-button-extension',
+
+  handleClick: function (event) {
+    var action = prompt("Please enter an action", "bold");
+    if (action) {
+      this.execAction(action);
+    }
+  },
+
+  // ... other properties/methods ...
+})
+```
 
 # Form Buttons
 
 ## Example: Anchor
 
 ## From Extension API
-
