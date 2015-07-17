@@ -279,8 +279,8 @@ The built-in functionality we were able to take advantage of includes:
   * `aria`: used as both the aria-label and title attributes of the button
   * `action`: the value of the `data-action` attribute of the button
 1. **handleClick**
-  * The default button implementation will attach the `handleClick` method as an event listener to the 'click' event of the button.  We've overriden `handleClick()` to do our own custom logic using the **CSS Class Applier**.
+  * The default button implementation will attach the `handleClick` method as an event listener to the 'click' event of the button.  We've overridden `handleClick()` to do our own custom logic using the **CSS Class Applier**.
 1. **isAlreadyApplied()** and **tagNames**
   * The default implementation of `isAlreadyApplied()` will use the `tagNames` array of element names to decide whether the button is implemented or not.  If a node with one of these `tagNames` is found, the button will be activated.
 1. **isActive()**, **setActive()**, and **setInactive()**
-  * The default button extension implements each of these methods, using whatever css class is configured as the `activeButtonClass` in MediumEditor (`'medium-editor-buttn-active'` by default)
+  * The default button extension implements each of these methods, using whatever css class is configured as the `activeButtonClass` in MediumEditor (`'medium-editor-button-active'` by default)
