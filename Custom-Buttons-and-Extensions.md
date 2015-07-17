@@ -2,7 +2,6 @@
 
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
   - [What is an Extension?](#what-is-an-extension)
       - [Examples of functionality that are implemented via built-in extensions:](#examples-of-functionality-that-are-implemented-via-built-in-extensions)
@@ -43,12 +42,12 @@
     - [`trigger(name, data, editable)`](#triggername-data-editable)
 - [Buttons](#buttons)
   - [Example: HighlighterButton](#example-highlighterbutton)
-  - [Define the Extension](#define-the-extension-1)
-  - [Create and Display a Button](#create-and-display-a-button)
-  - [Improve Appearance](#improve-appearance)
-  - [Handle Button Click](#handle-button-click)
-  - [Respond to Selection](#respond-to-selection)
-  - [Leverage Existing Button Code](#leverage-existing-button-code)
+    - [Define the Extension](#define-the-extension-1)
+    - [Create and Display a Button](#create-and-display-a-button)
+    - [Improve Appearance](#improve-appearance)
+    - [Handle Button Click](#handle-button-click)
+    - [Respond to Selection](#respond-to-selection)
+    - [Leverage Existing Button Code](#leverage-existing-button-code)
   - [Button Interface](#button-interface)
     - [`getButton()`](#getbutton)
   - [Button Extension API](#button-extension-api)
@@ -638,7 +637,7 @@ To interact with the demo, load the page from your fork in a browser via:
 
 `file://[Medium Editor Source Root]/demo/button-example.html`
 
-## Define the Extension
+### Define the Extension
 
 As a simple example, let's create a button extension that will highlight the selected text by wrapping the selection in a `<mark>` element.  Whenever the user selects text which is already within a `<mark>` tag, the button should appear as 'active'.  If the text is already wrapped within a `<mark>` element, clicking the 'active' button will 'un-highlight' the text by removing the wrapping `<mark>` tag.
 
@@ -667,7 +666,7 @@ var editor = new MediumEditor('.editable', {
 
 In order for the toolbar to look for a button to add to the toolbar, the name of the extension must be passed in the `toolbar.buttons` array.
 
-## Create and Display a Button
+### Create and Display a Button
 
 Now that we have a base extension, we need to create an actual button element which can appear in the toolbar.
 
@@ -697,7 +696,7 @@ After all the extensions are created, the toolbar will loop through the list of 
 
 As a result, whenever we run our code and highlight some text, we now have 4 buttons: Bold, Italic, Underline, and our custom Highlighter button.
 
-## Improve Appearance
+### Improve Appearance
 
 Since all of MediumEditor's built-in buttons have font-awesome icons, let's enable font-awesome icons and update our button to use a font-awesome icon as well as have a tooltip on hover.
 
@@ -739,7 +738,7 @@ To change the apperances, we have:
 1. Added 'Highlight' as a title attribute to enable the tooltip
 1. Passed the `buttonLabels: 'fontawesome'` option when initializing MediumEditor to enable font-awesome icons for all buttons in the toolbar
 
-## Handle Button Click
+### Handle Button Click
 
 Now let's make the button actually do something.  To do this, we'll be using a great open source library called [rangy](https://github.com/timdown/rangy) created by [Tim Down](https://github.com/timdown).  We'll be using the [CSS Class Applier Module](https://github.com/timdown/rangy/wiki/Class-Applier-Module) which allows us to wrap the selection in a specific element type.
 
@@ -793,7 +792,7 @@ After highlighting the text and clicking the button, the text now appears highli
 
 A great convienience of using the `toggleSelection()` method of the **CSS Class Applier** is that it will also unwrap the selection.  So, since we're always calling `toggleSelection()` when the button is clicked, if you highlight the same text and click the button again, the text will go back to normal and the `<mark>` element will be removed.
 
-## Respond to Selection
+### Respond to Selection
 
 The last piece of functionality we want is to have the button's appearance respond to what the user has selected.  We want the button to appear as 'active' if the selection occurs inside of a `<mark>` element, and we want to the button to appear as `inactive` if the selection is outside of a `<mark>` element.
 
@@ -861,7 +860,7 @@ As shown above, now our button responds to what the user has selected.  To make 
 1. **setInactive()**
   * This is called when we should make our button inactive (remove the `'medium-editor-button-active'` class)
 
-## Leverage Existing Button Code
+### Leverage Existing Button Code
 
 Since a lot of the built-in buttons for MediumEditor do very similar things, we can leverage a large portion of the existing button code to help reduce the amount of code we need for our extension.  To take advantage of this, we can extend from the `MediumEditor.extensions.button` extension and re-use much of the functionality.  You can find this code in [`button.js`](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/button.js).
 
