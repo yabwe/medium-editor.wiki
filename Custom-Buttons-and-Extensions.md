@@ -11,6 +11,7 @@
       - [Examples of custom built external buttons:](#examples-of-custom-built-external-buttons)
   - [What is a Form Extension?](#what-is-a-form-extension)
       - [Built-in Form Extensions](#built-in-form-extensions)
+
 - [Extensions](#extensions)
   - [Example: DisableContextMenuExtension](#example-disablecontextmenuextension)
     - [Define the Extension](#define-the-extension)
@@ -40,6 +41,7 @@
     - [`off(target, event, listener, useCapture)`](#offtarget-event-listener-usecapture)
     - [`subscribe(name, listener)`](#subscribename-listener)
     - [`trigger(name, data, editable)`](#triggername-data-editable)
+
 - [Buttons](#buttons)
   - [Example: HighlighterButton](#example-highlighterbutton)
     - [Define the Extension](#define-the-extension-1)
@@ -61,6 +63,7 @@
     - [`classList` _(Array)_](#classlist-_array_)
     - [`attrs` _(Object)_](#attrs-_object_)
     - [`handleClick(event)` _(function)_](#handleclickevent-_function_)
+
 - [Form Buttons](#form-buttons)
   - [Example: Anchor](#example-anchor)
   - [From Extension API](#from-extension-api)
