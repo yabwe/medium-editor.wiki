@@ -922,7 +922,7 @@ The built-in functionality we were able to take advantage of includes:
 1. **isAlreadyApplied()** and **tagNames**
   * The default implementation of `isAlreadyApplied()` will use the `tagNames` array of element names to decide whether the button is implemented or not.  If a node with one of these `tagNames` is found, the button will be activated.
 1. **isActive()**, **setActive()**, and **setInactive()**
-  * The default button extension implements each of these methods, using whatever css class is configured as the `activeButtonClass` in MediumEditor (`'medium-editor-buttn-active'` by default)
+  * The default button extension implements each of these methods, using whatever css class is configured as the `activeButtonClass` in MediumEditor (`'medium-editor-button-active'` by default)
 
 ***
 ## Button Interface
