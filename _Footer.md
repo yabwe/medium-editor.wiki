@@ -2,6 +2,8 @@
 *** 
 **[** [Home](https://github.com/yabwe/medium-editor) **]** **[** [Demo](https://yabwe.github.io/medium-editor/) **]**
 
-**[** [MediumEditor Object API](https://github.com/yabwe/medium-editor/wiki/MediumEditor-Object-API) **]** **[** [MediumEditor Options](https://github.com/yabwe/medium-editor/wiki/Options) **]** **[** [MediumEditor Custom Events](https://github.com/yabwe/medium-editor/wiki/Custom-Events) **]**
+**[** [MediumEditor API](https://github.com/yabwe/medium-editor/blob/master/API.md) **]** **[** [Options](https://github.com/yabwe/medium-editor/blob/master/OPTIONS.md) **]** **[** [Custom Events](https://github.com/yabwe/medium-editor/blob/master/CUSTOM-EVENTS.md) **]**
 
-**[** [Creating Custom Buttons & Extension](https://github.com/yabwe/medium-editor/wiki/Custom-Buttons-and-Extensions) **]** **[** [Existing Custom Extensions](https://github.com/yabwe/medium-editor/wiki/Extensions-Plugins) **]** **[** [Toolbar Themes](https://github.com/yabwe/medium-editor/wiki/Themes) **]** **[** [Wrappers & Integration](https://github.com/yabwe/medium-editor/wiki/Wrappers-and-Integration) **]**
+**[** [Extensions](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/README.md) **]**  **[** [Building an Extension](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/WALKTHROUGH-EXTENSION.md) **]** **[** [Building a Button](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/WALKTHROUGH-BUTTON.md) **]**
+
+**[** [Existing Custom Extensions](https://github.com/yabwe/medium-editor/wiki/Extensions-Plugins) **]** **[** [Toolbar Themes](https://github.com/yabwe/medium-editor/wiki/Themes) **]** **[** [Wrappers & Integration](https://github.com/yabwe/medium-editor/wiki/Wrappers-and-Integration) **]**
