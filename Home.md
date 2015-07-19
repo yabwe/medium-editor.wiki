@@ -7,7 +7,7 @@ Welcome to the MediumEditor wiki!
 * [[Themes|Themes]]
 
 ## v5.0.0 Documentation
-* [[MediumEditor Object|MediumEditor Object API]]
+* [MediumEditor Object API](https://github.com/yabwe/medium-editor/blob/master/API.md)
 * [[MediumEditor Options|Options]]
 * [[Custom Events|Custom-Events]]
 * [[Custom Extensions & Buttons|Custom-Buttons-and-Extensions]] _(In Progress)_
