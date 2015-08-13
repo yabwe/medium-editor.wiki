@@ -13,6 +13,9 @@ A tables support extension is available at [https://github.com/yabwe/medium-edit
 ## Inserting custom HTML
 At [**@jillix**](https://github.com/jillix/), [Ionică Bizău](https://github.com/IonicaBizau) developed [a Medium Editor extension](https://github.com/jillix/medium-editor-custom-html) that allows inserting custom HTML into the editor. Check it out here: [https://github.com/jillix/medium-editor-custom-html](https://github.com/jillix/medium-editor-custom-html).
 
+## MediumEditorMultiPlaceholders
+[Kasi Chonpimai](https://github.com/smiled0g) has created an enhanced placeholder plugin which enables users to add multiple placeholders with specific HTML tags. Check it out here: [https://github.com/smiled0g/medium-editor-multi-placeholders-plugin](https://github.com/smiled0g/medium-editor-multi-placeholders-plugin)
+
 ## MediumButton
 
 Patrick Stillhart developed a new and improved way to add buttons to our toolbar.
