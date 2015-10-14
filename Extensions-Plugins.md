@@ -23,3 +23,7 @@ With it you can add HTML or javascript buttons.
 Check it out at:
 
 [https://github.com/arcs-/MediumButton](https://github.com/arcs-/MediumButton)
+
+## TCMention for @username or #tags
+
+[Tom Chen](https://github.com/tomchentw) has built this extension to add support for mention. It also allowing user to customized the mention panel for their favor. Available on [npm](https://www.npmjs.org/package/medium-editor-tc-mention) and release [UMD version](https://github.com/tomchentw/medium-editor-tc-mention#umd-version) as well. Check out demo and source on [GitHub](https://github.com/tomchentw/medium-editor-tc-mention).
