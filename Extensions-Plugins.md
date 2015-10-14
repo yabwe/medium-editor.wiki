@@ -26,4 +26,4 @@ Check it out at:
 
 ## TCMention for @username or #tags
 
-[Tom Chen](https://github.com/tomchentw) has built this extension to add support for mention. It also allowing user to customized the mention panel for their favor. Available on [npm](https://www.npmjs.org/package/medium-editor-tc-mention) and release [UMD version](https://github.com/tomchentw/medium-editor-tc-mention#umd-version) as well. Check out demo and source on [GitHub](https://github.com/tomchentw/medium-editor-tc-mention).
+[Tom Chen](https://github.com/tomchentw) has built this extension to add mention support that came from [Medium 2.0](https://medium.com/the-story/taking-medium-to-the-next-level-cb7f223fad86). It also allows users to __customize__ the mention panel for their favor. It's available on [npm](https://www.npmjs.org/package/medium-editor-tc-mention) and an [UMD version](https://github.com/tomchentw/medium-editor-tc-mention#umd-version) as well. Check out the demo and source codes on [GitHub](https://github.com/tomchentw/medium-editor-tc-mention).
