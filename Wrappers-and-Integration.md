@@ -4,6 +4,15 @@ There are some great wrappers out there to help integrate MediumEditor into exis
 
 ##### If you have created your own wrappers, or know of any that aren't listed, please add them to this document!
 
+## Markdown Wysiwyg for Meteor
+A few of react components for [meteor platform](https://www.meteor.com/)
+That provides visual edition of markdown text (input and output are in markdown)
+But also there is component with medium editor that works on html
+
+* **demo:** [http://markdown-wysiwyg.meteor.com](http://markdown-wysiwyg.meteor.com)
+* **github:** [cristo-rabani/meteor-universe-react-markdown-wysiwyg](https://github.com/cristo-rabani/meteor-universe-react-markdown-wysiwyg)
+* **atmospherejs:** [universe:react-markdown-wysiwyg](https://atmospherejs.com/universe/react-markdown-wysiwyg)
+
 ## react-medium-editor
 A React wrapper for medium-editor by [@wangzuo](https://github.com/wangzuo)
 
