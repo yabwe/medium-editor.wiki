@@ -48,6 +48,13 @@ A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
 
 * **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
 
+## Django
+
+Django mashup.
+
+* **pypi** [django-mediumeditor](https://pypi.python.org/pypi/django-mediumeditor)
+* **github** [g3rd/django-mediumeditor](https://github.com/g3rd/django-mediumeditor)
+
 # Tutorials
 
 ## Laravel
