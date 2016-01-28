@@ -55,6 +55,12 @@ Django mashup.
 * **pypi** [django-mediumeditor](https://pypi.python.org/pypi/django-mediumeditor)
 * **github** [g3rd/django-mediumeditor](https://github.com/g3rd/django-mediumeditor)
 
+## vaadin-medium-editor
+
+A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https://github.com/moberwasserlechner)
+
+* **github** [moberwasserlechner/vaadin-medium-editor](https://github.com/moberwasserlechner/vaadin-medium-editor)
+
 # Tutorials
 
 ## Laravel
