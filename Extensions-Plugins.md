@@ -27,3 +27,7 @@ Check it out at:
 ## TCMention for @username or #tags
 
 [Tom Chen](https://github.com/tomchentw) has built this extension to add mention support that came from [Medium 2.0](https://medium.com/the-story/taking-medium-to-the-next-level-cb7f223fad86). It also allows users to __customize__ the mention panel for their favor. It's available on [npm](https://www.npmjs.org/package/medium-editor-tc-mention) and an [UMD version](https://github.com/tomchentw/medium-editor-tc-mention#umd-version) as well. Check out the demo and source codes on [GitHub](https://github.com/tomchentw/medium-editor-tc-mention).
+
+## Auto List Creation
+[Varun Raj](https://github.com/varun-raj) developed a extentions that automatically converts ( 1. <kbd>Space</kbd> ) to ordered list and ( * <kbd>Space</kbd> ) to unordered list if the corresponding base extensions are enabled.
+[https://github.com/varun-raj/medium-editor-autolist](https://github.com/varun-raj/medium-editor-autolist)
