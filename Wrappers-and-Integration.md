@@ -24,6 +24,7 @@ A React wrapper for medium-editor by [@wangzuo](https://github.com/wangzuo)
 Medium Editor integrated in Rails Asset Pipeline by [@marjinal1st](https://github.com/marjinal1st)
 
 * **github:** [marjinal1st/medium-editor-rails](https://github.com/marjinal1st/medium-editor-rails)
+* **rubygem:** [medium-editor-rails](https://rubygems.org/gems/medium-editor-rails)
 
 ## angular-medium-editor
 AngularJS directive for Medium.com editor clone by [@thijsw](https://github.com/thijsw)
