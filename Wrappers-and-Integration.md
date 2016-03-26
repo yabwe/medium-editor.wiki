@@ -4,15 +4,6 @@ There are some great wrappers out there to help integrate MediumEditor into exis
 
 ##### If you have created your own wrappers, or know of any that aren't listed, please add them to this document!
 
-## Markdown Wysiwyg for Meteor
-A few of react components for [meteor platform](https://www.meteor.com/)
-That provides visual edition of markdown text (input and output are in markdown)
-But also there is component with medium editor that works on html
-
-* **demo:** [http://markdown-wysiwyg.meteor.com](http://markdown-wysiwyg.meteor.com)
-* **github:** [cristo-rabani/meteor-universe-react-markdown-wysiwyg](https://github.com/cristo-rabani/meteor-universe-react-markdown-wysiwyg)
-* **atmospherejs:** [universe:react-markdown-wysiwyg](https://atmospherejs.com/universe/react-markdown-wysiwyg)
-
 ## react-medium-editor
 A React wrapper for medium-editor by [@wangzuo](https://github.com/wangzuo)
 
@@ -31,6 +22,21 @@ AngularJS directive for Medium.com editor clone by [@thijsw](https://github.com/
 
 * **github:** [thijsw/angular-medium-editor](https://github.com/thijsw/angular-medium-editor)
 
+## Polymer integration
+
+A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
+
+* **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
+
+## Markdown Wysiwyg for Meteor
+A few of react components for [meteor platform](https://www.meteor.com/)
+That provides visual edition of markdown text (input and output are in markdown)
+But also there is component with medium editor that works on html
+
+* **demo:** [http://markdown-wysiwyg.meteor.com](http://markdown-wysiwyg.meteor.com)
+* **github:** [cristo-rabani/meteor-universe-react-markdown-wysiwyg](https://github.com/cristo-rabani/meteor-universe-react-markdown-wysiwyg)
+* **atmospherejs:** [universe:react-markdown-wysiwyg](https://atmospherejs.com/universe/react-markdown-wysiwyg)
+
 ## ember-cli-medium-editor
 This is an npm package that contains the Medium Editor library for use with Ember CLI by [@lukebrenton](https://github.com/lukebrenton)
 
@@ -42,12 +48,6 @@ medium-editor for plastiq by [@featurist](https://github.com/featurist)
 
 * **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
 * **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
-
-## Polymer integration
-
-A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
-
-* **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
 
 ## Django
 
