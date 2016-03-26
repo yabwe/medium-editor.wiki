@@ -62,6 +62,12 @@ A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https:/
 
 * **github** [moberwasserlechner/vaadin-medium-editor](https://github.com/moberwasserlechner/vaadin-medium-editor)
 
+## Redaxtor-Medium
+
+A MediumEditor component for Redaxtor library by [Alex Chepura](https://www.npmjs.com/~alexchepura)
+
+* **npm** [redaxtor-medium](https://www.npmjs.com/package/redaxtor-medium)
+
 # Tutorials
 
 ## Laravel
