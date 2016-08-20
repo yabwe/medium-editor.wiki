@@ -7,7 +7,7 @@ There are some great wrappers out there to help integrate MediumEditor into exis
 ## angular-medium-editor
 AngularJS directive for Medium.com editor clone by [@thijsw](https://github.com/thijsw)
 
-* **npm:: [angular-medium-editor](https://www.npmjs.com/package/angular-medium-editor)
+* **npm:** [angular-medium-editor](https://www.npmjs.com/package/angular-medium-editor)
 * **github:** [thijsw/angular-medium-editor](https://github.com/thijsw/angular-medium-editor)
 
 
@@ -87,14 +87,14 @@ ES6 version of React wrapper for medium-editor by [@channikhabra](https://github
 ## Redaxtor-Medium
 A MediumEditor component for Redaxtor library by [Alex Chepura](https://www.npmjs.com/~alexchepura)
 
-* **npm** [redaxtor-medium](https://www.npmjs.com/package/redaxtor-medium)
+* **npm:** [redaxtor-medium](https://www.npmjs.com/package/redaxtor-medium)
 * **github:** [redaxtor/redaxtor-medium](https://github.com/redaxtor/redaxtor-medium)
 
 
 ## vaadin-medium-editor
 A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https://github.com/moberwasserlechner)
 
-* **github** [moberwasserlechner/vaadin-medium-editor](https://github.com/moberwasserlechner/vaadin-medium-editor)
+* **github:** [moberwasserlechner/vaadin-medium-editor](https://github.com/moberwasserlechner/vaadin-medium-editor)
 
 # Tutorials
 
