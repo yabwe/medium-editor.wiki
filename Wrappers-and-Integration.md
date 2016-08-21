@@ -4,6 +4,7 @@ There are some great wrappers out there to help integrate MediumEditor into exis
 
 ##### If you have created your own wrappers, or know of any that aren't listed, please add them to this document!
 
+# Angular
 ## angular-medium-editor
 AngularJS directive for Medium.com editor clone by [@thijsw](https://github.com/thijsw)
 
@@ -25,13 +26,7 @@ Medium Editor for Angular2 by [@astronaut1712](https://github.com/astronaut1712)
 * **github:** [astronaut1712/ng2-medium-editor](https://github.com/astronaut1712/ng2-medium-editor)
 
 
-## Django
-Django mashup by [@g3rd](https://github.com/g3rd)
-
-* **pypi** [django-mediumeditor](https://pypi.python.org/pypi/django-mediumeditor)
-* **github** [g3rd/django-mediumeditor](https://github.com/g3rd/django-mediumeditor)
-
-
+# Ember CLI
 ## ember-cli-medium-editor
 This is an npm package that contains the Medium Editor library for use with Ember CLI by [@lukebrenton](https://github.com/lukebrenton)
 
@@ -39,6 +34,7 @@ This is an npm package that contains the Medium Editor library for use with Embe
 * **github:** [lukebrenton/ember-cli-medium-editor](https://github.com/lukebrenton/ember-cli-medium-editor)
 
 
+# Meteor
 ## Markdown Wysiwyg for Meteor
 A few of react components for [meteor platform](https://www.meteor.com/)
 That provides visual edition of markdown text (input and output are in markdown)
@@ -49,19 +45,14 @@ But also there is component with medium editor that works on html
 * **atmospherejs:** [universe:react-markdown-wysiwyg](https://atmospherejs.com/universe/react-markdown-wysiwyg)
 
 
-## plastiq-medium-editor
-medium-editor for plastiq by [@featurist](https://github.com/featurist)
-
-* **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
-* **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
-
-
+# Polymer
 ## Polymer integration
 A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
 
 * **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
 
 
+# Rails
 ## medium-editor-rails
 Medium Editor integrated in Rails Asset Pipeline by [@marjinal1st](https://github.com/marjinal1st)
 
@@ -69,6 +60,14 @@ Medium Editor integrated in Rails Asset Pipeline by [@marjinal1st](https://githu
 * **rubygem:** [medium-editor-rails](https://rubygems.org/gems/medium-editor-rails)
 
 
+## scrivito-medium-editor
+Gem that integrates MediumEditor in Scrivito UI by [kostia](https://www.github.com/kostia)
+
+* **github:** [kostia/scrivito-medium-editor](https://github.com/kostia/scrivito-medium-editor)
+* **rubygem:** [scrivito-medium-editor](https://rubygems.org/gems/scrivito-medium-editor)
+
+
+# React
 ## react-medium-editor
 A React wrapper for medium-editor by [@wangzuo](https://github.com/wangzuo)
 
@@ -83,7 +82,37 @@ ES6 version of React wrapper for medium-editor by [@channikhabra](https://github
 * **github:** [channikhabra/react-medium-editor-es6](https://github.com/channikhabra/react-medium-editor-es6)
 * **npm:** [react-medium-editor-es6](https://www.npmjs.com/package/react-medium-editor-es6)
 
+## medium-editor-react-extension
+Use react components inside medium-editor extensions
 
+* **github:** [boomtrain/medium-editor-react-extension](https://github.com/boomtrain/medium-editor-react-extension)
+
+***
+
+# Django
+## django-mediumeditor
+Medium Editor widget for Django by [@g3rd](https://github.com/g3rd)
+
+* **pypi:** [django-mediumeditor](https://pypi.python.org/pypi/django-mediumeditor)
+* **github:** [g3rd/django-mediumeditor](https://github.com/g3rd/django-mediumeditor)
+
+
+# Elm
+## Elm MediumEditor by [@tolgap](https://github.com/tolgap)
+Elm bindings for medium-editor
+
+* **github:** [paramanders/elm-medium-editor](https://github.com/paramanders/elm-medium-editor)
+
+
+# Plastiq
+## plastiq-medium-editor
+medium-editor for plastiq by [@featurist](https://github.com/featurist)
+
+* **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
+* **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
+
+
+# Redaxtor
 ## Redaxtor-Medium
 A MediumEditor component for Redaxtor library by [Alex Chepura](https://www.npmjs.com/~alexchepura)
 
@@ -91,6 +120,7 @@ A MediumEditor component for Redaxtor library by [Alex Chepura](https://www.npmj
 * **github:** [redaxtor/redaxtor-medium](https://github.com/redaxtor/redaxtor-medium)
 
 
+# Vaadin
 ## vaadin-medium-editor
 A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https://github.com/moberwasserlechner)
 
