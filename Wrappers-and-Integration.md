@@ -131,3 +131,9 @@ A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https:/
 ## Laravel
 
 [Zvonko Biškup](https://github.com/codeforest) has written an [awesome tutorial](http://www.codeforest.net/laravel-wysiwyg-editor) about how to integrate MediumEditor into your Laravel Project.
+
+## Rails
+
+[Ahmet Duran](http://lab2023.com/using-medium-editor-as-input-field-in-rails.html) has written a post describing how to use Medium Editor as an input field in Rails.
+
+[Artan Sinani](http://www.lugolabs.com/articles/96-rewrite-medium-in-ruby-on-rails-part-2-creating-the-posts) has written two posts describing how to build a Rails blog app using Medium Editor. There is also a [demo](http://www.lugolabs.com/blogr)
