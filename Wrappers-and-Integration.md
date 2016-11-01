@@ -51,6 +51,11 @@ A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
 
 * **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
 
+# PHP
+## Yii2 Framework integration
+A medium-editor for Yii2 by [@borales](https://github.com/Borales)
+
+* **github** [borales/yii2-medium-editor](https://github.com/Borales/yii2-medium-editor)
 
 # Rails
 ## medium-editor-rails
