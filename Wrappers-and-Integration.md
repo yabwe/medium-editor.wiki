@@ -141,7 +141,7 @@ A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https:/
 
 # WordPress
 ## ACF Medium Editor
-Medium Editor integrated to WordPress as an add on field type for the Advanced Custom Fields Pro plugin.
+Medium Editor integrated to [WordPress](https://wordpress.org/) as an add on field type for the [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) plugin.
 
 * **wordpress.org** [https://wordpress.org/plugins/acf-medium-editor-field/](https://wordpress.org/plugins/acf-medium-editor-field/)
 * **github** [/Hube2/acf-medium-editor](/Hube2/acf-medium-editor)
