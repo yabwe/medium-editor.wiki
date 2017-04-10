@@ -34,6 +34,14 @@ This is an npm package that contains the Medium Editor library for use with Embe
 * **github:** [lukebrenton/ember-cli-medium-editor](https://github.com/lukebrenton/ember-cli-medium-editor)
 
 
+## ember-medium-editor
+Ember CLI addon to use Ember Editor in the Ember Apps by [@kolybasov](https://github.com/kolybasov)
+Created with DDAU principles in mind.
+
+* **npm:** [ember-medium-editor](https://www.npmjs.com/package/ember-medium-editor)
+* **github:** [kolybasov/ember-medium-editor](https://github.com/kolybasov/ember-medium-editor)
+
+
 # Aurelia
 ## aurelia-medium-editor
 This is an npm package that contains the Medium Editor library for use with Aurelia
