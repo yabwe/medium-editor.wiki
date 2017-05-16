@@ -63,9 +63,9 @@ But also there is component with medium editor that works on html
 
 # Polymer
 ## Polymer integration
-A medium-editor for polymer by [@filipproch](https://github.com/filipproch)
+A medium-editor for polymer by [@bertzzie](https://github.com/bertzzie)
 
-* **github** [filipproch/medium-editor-element](https://github.com/filipproch/medium-editor-element)
+* **github** [bertzzie/medium-editor-polymer](https://github.com/bertzzie/medium-editor-polymer)
 
 # PHP
 ## Yii2 Framework integration
