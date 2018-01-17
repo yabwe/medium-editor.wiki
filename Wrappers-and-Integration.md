@@ -137,6 +137,12 @@ medium-editor for plastiq by [@featurist](https://github.com/featurist)
 * **npm:** [plastiq-medium-editor](https://www.npmjs.com/package/plastiq-medium-editor)
 * **github:** [featurist/plastiq-medium-editor](https://github.com/featurist/plastiq-medium-editor)
 
+# NWJS
+## NW-ME
+A simple static files editor (desktop application) built on MediumEditor and NWJS
+
+* **npm:** [nw-me](https://www.npmjs.com/package/nw-me)
+* **github:** [sasakiassociates/nw-me](https://github.com/sasakiassociates/nw-me)
 
 # Redaxtor
 ## Redaxtor-Medium
