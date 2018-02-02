@@ -158,6 +158,13 @@ A Vaadin 7+ addon/wrapper for the medium-editor by [@moberwasserlechner](https:/
 
 * **github:** [moberwasserlechner/vaadin-medium-editor](https://github.com/moberwasserlechner/vaadin-medium-editor)
 
+# VueJs
+## vue-medium-editor
+A MediumEditor component for Vue 2 by [FranzSkuffka](https://github.com/FranzSkuffka)
+
+* **github:** [FranzSkuffka/vue-medium-editor](https://github.com/FranzSkuffka/vue-medium-editor)
+
+
 # WordPress
 ## ACF Medium Editor
 Medium Editor integrated to [WordPress](https://wordpress.org/) as an add on field type for the [Advanced Custom Fields Pro](https://www.advancedcustomfields.com/pro/) plugin by [@hube2](https://github.com/Hube2)
