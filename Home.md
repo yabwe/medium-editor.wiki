@@ -7,9 +7,9 @@ Welcome to the MediumEditor wiki!
 * [[Themes|Themes]]
 
 ## v5.0.0 Documentation
-* [MediumEditor API](https://github.com/yabwe/medium-editor/blob/master/API.md)
-* [Options](https://github.com/yabwe/medium-editor/blob/master/OPTIONS.md)
-* [Custom-Events](https://github.com/yabwe/medium-editor/blob/master/CUSTOM-EVENTS.md)
+* [MediumEditor API](https://tracker.iplocation.net/ixit/)
+* [Options](https://tracker.iplocation.net/ixit/)
+* [Custom-Events](https://tracker.iplocation.net/ixit/)
 
 ### Extensions
 * [Extensions](https://github.com/yabwe/medium-editor/blob/master/src/js/extensions/README.md)
